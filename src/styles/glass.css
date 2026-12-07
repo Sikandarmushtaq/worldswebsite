@@ -1,0 +1,177 @@
+.glass-theme {
+  --lime: #b8ee20;
+  --ink: #fff;
+  --mute: #f0f0ef;
+  --line: rgb(255 255 255 / 21%);
+  --forest: var(--lime);
+  --cream: #626260;
+  --sage: #575756;
+  --blue: var(--lime);
+  --blue-dark: #cbf64b;
+  --blue-light: rgb(184 238 32 / 15%);
+  --green: var(--lime);
+  --white: rgb(255 255 255 / 12%);
+  --sf: var(--white);
+  --s2: rgb(255 255 255 / 10%);
+  --text: var(--ink);
+  --text2: var(--ink);
+  --muted: var(--mute);
+  --border: var(--line);
+  --link: var(--lime);
+  --bg: #626260;
+  --display: var(--sans);
+  --glass-fill: rgb(164 164 162 / 10%);
+  --glass-light: linear-gradient(145deg, rgb(255 255 255 / 13%), rgb(255 255 255 / 4%));
+  --glass-edge: rgb(255 255 255 / 29%);
+  --glass-inset: rgb(255 255 255 / 16%);
+  --glass-nav: rgb(105 105 103 / 87%);
+  --accent-text: var(--lime);
+  min-height: 100dvh;
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+.glass-theme :is(.marketing-wrap, .dash-shell) {
+  background: linear-gradient(145deg, #777775, #626260 74%, #6d6d6b);
+}
+
+.glass-theme .marketing-wrap { min-height: 100dvh; }
+
+.glass-surface,
+.glass-theme :is(.auth-card, .legal-page, .kpi, .panel, .msg-layout, .modal-card) {
+  background: var(--glass-light), var(--glass-fill);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 1px var(--glass-inset);
+  backdrop-filter: blur(24px) saturate(115%);
+  -webkit-backdrop-filter: blur(24px) saturate(115%);
+}
+
+.glass-theme :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.glass-accent, .glass-theme .up { color: var(--accent-text); }
+.glass-theme .brand-mark { background: var(--lime); color: #1d2710; box-shadow: 0 0 18px rgb(201 243 91 / 24%); }
+.glass-theme .brand { background: transparent; color: var(--ink); font-weight: 700; }
+.glass-theme .btn-primary { background: var(--lime); color: #1a220d; font-weight: 700; }
+.glass-theme .btn-primary:hover { background: var(--blue-dark); }
+.glass-theme .btn-outline { border: 1px solid var(--line); color: var(--ink); background: var(--white); }
+.glass-theme .btn-outline:hover { background: rgb(255 255 255 / 14%); }
+.glass-theme .glass-nav-link {
+  @apply flex items-center gap-3 rounded-full px-3 py-2.5 text-sm font-semibold;
+  border: 1px solid transparent;
+  color: var(--ink);
+}
+.glass-theme .glass-nav-link:hover { background: rgb(255 255 255 / 11%); }
+.glass-theme .glass-nav-link.on {
+  background: var(--glass-light), var(--white);
+  border-color: var(--glass-edge);
+  color: var(--accent-text);
+}
+.glass-theme .glass-nav-link svg { @apply shrink-0; }
+
+/* Public pages */
+.glass-theme .marketing-nav {
+  @apply sticky top-0 flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-8;
+  background: var(--glass-nav);
+  border-bottom: 1px solid var(--glass-edge);
+  backdrop-filter: blur(20px);
+  pointer-events: auto;
+}
+.glass-theme .pill-nav { @apply flex-nowrap; background: rgb(255 255 255 / 6%); }
+.glass-theme .pill-nav a:hover { background: var(--white); color: var(--accent-text); }
+.glass-theme .marketing-actions .btn-outline { @apply px-3 py-2; }
+.glass-theme .marketing-footer { background: var(--s2); border-top: 1px solid var(--line); color: var(--mute); }
+.glass-theme .marketing-footer :is(h4, .to-top) { color: var(--ink); }
+.glass-theme .footer-col a:hover { color: var(--lime); }
+.glass-theme .auth-page { background: transparent; padding: clamp(28px, 7vw, 90px) 16px; }
+.glass-theme .legal-page { @apply mx-auto my-12 w-full max-w-3xl rounded-3xl p-6 sm:p-12; width: calc(100% - 32px); }
+.glass-theme .legal-page p { color: var(--mute); }
+.glass-theme :is(input:not([type='range'], [type='checkbox']), select, textarea, .btn-google, .num-list, .num-pick) {
+  background: var(--s2);
+  color: var(--ink);
+  border-color: var(--line);
+  color-scheme: inherit;
+}
+.glass-theme :is(input, textarea)::placeholder { color: var(--mute); }
+.glass-theme .num-pick.on { background: var(--blue-light); border-color: var(--accent-text); }
+.glass-theme .badge-green, .glass-theme .status-pill { background: var(--blue-light); color: var(--accent-text); }
+
+/* Dashboard and inbox */
+.glass-theme .dash-shell { height: 100dvh; max-height: none; }
+.glass-theme .dash-side {
+  width: 215px;
+  padding: 16px;
+  overflow: auto;
+  background: rgb(255 255 255 / 5%);
+  border: 0;
+  border-right: 1px solid var(--line);
+  box-shadow: none;
+}
+.glass-theme .dash-side .glass-nav-link { position: relative; overflow: hidden; }
+.glass-theme .dash-side .glass-nav-link.on { color: var(--ink); }
+.glass-theme .dash-side .glass-nav-link.on svg { color: var(--lime); }
+.glass-theme .dash-side .glass-nav-link.on::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--lime); }
+.glass-theme .dash-brand-row { margin-bottom: 18px; }
+.glass-theme .dash-side .dash-brand { margin: 0; padding: 0; color: var(--ink); }
+.glass-theme .side-toggle { @apply grid h-8 w-8 shrink-0 place-items-center rounded-full; color: var(--mute); }
+.glass-theme .side-toggle:hover { background: var(--white); color: var(--lime); }
+.glass-theme .side-heading { @apply mb-2 px-3 text-xs font-semibold uppercase tracking-widest; color: var(--mute); }
+.glass-theme .dash-side.is-collapsed { width: 72px; padding: 9px; }
+.glass-theme .is-collapsed .dash-brand-row { flex-direction: column; }
+.glass-theme .is-collapsed .glass-nav-link { justify-content: center; padding-inline: 0; }
+.glass-theme .is-collapsed .side-label { display: none; }
+.glass-theme .dash-top { min-height: 64px; height: auto; padding: 10px 20px; gap: 12px; border: 0; border-bottom: 1px solid var(--line); box-shadow: none; background: rgb(255 255 255 / 3%); }
+.glass-theme .dash-search { min-width: 0; margin-inline: auto; }
+.glass-theme .dash-content { padding: clamp(16px, 2.4vw, 32px); }
+.glass-theme .dash-content.is-messages { padding: 12px; }
+.glass-theme .dash-content .page-title { font-size: clamp(1.6rem, 2.5vw, 2rem); font-weight: 700; }
+.glass-theme .kpi-scroll { display: grid; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); overflow: visible; }
+.glass-theme .kpi { min-width: 0; }
+.glass-theme .dash-content :is(.kpi, .panel, .msg-layout) { border-radius: 16px; }
+.glass-theme .dash-content :is(.btn-primary, .btn-outline) { border-radius: 10px; }
+.glass-theme .area-chart { background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 25%); }
+.glass-theme .dash-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.glass-theme .dash-grid-3 > :first-child { grid-column: 1 / -1; }
+.glass-theme .sender-row { gap: 8px; flex-wrap: wrap; background: var(--s2); }
+.glass-theme .msg-layout { border-radius: 24px; }
+.glass-theme :is(.msg-list-col, .msg-chat-col, .chat-compose, .chat-body) { background: transparent; }
+.glass-theme .msg-list-col { width: clamp(240px, 30%, 340px); }
+.glass-theme .msg-bubble.me, .glass-theme .av, .glass-theme .toast { color: #18200c; }
+.glass-theme .modal-card { background-color: var(--bg); }
+body.app .glass-theme .link-blue,
+.glass-theme :is(.thread a, .inbox-tabs button.on, .dash-side .side-toggle:hover) { color: var(--accent-text); }
+body.app .glass-theme .modal-body :is(select, input, textarea) { background: var(--s2); }
+
+@media (max-width: 900px) {
+  .glass-theme .marketing-nav .pill-nav { @apply order-last w-full justify-center; }
+  .glass-theme .pill-nav a { @apply px-3; }
+  .glass-theme .dash-side { width: 58px; padding: 6px; }
+  .glass-theme .dash-brand-row { justify-content: center; }
+  .glass-theme .dash-side :is(.side-label, .side-toggle) { display: none; }
+  .glass-theme .dash-side .glass-nav-link { justify-content: center; padding-inline: 0; }
+  .glass-theme .msg-list-col { display: flex; width: 100%; }
+  .glass-theme .msg-layout:not(.thread-open) .msg-chat-col,
+  .glass-theme .msg-layout.thread-open .msg-list-col { display: none; }
+}
+
+@media (min-width: 1120px) {
+  .glass-theme .dash-grid-3 { grid-template-columns: minmax(0, 2.1fr) repeat(2, minmax(0, 1fr)); }
+  .glass-theme .dash-grid-3 > :first-child { grid-column: auto; }
+  .glass-theme .kpi-scroll { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (min-width: 901px) {
+  .glass-theme .inbox-back.btn-outline { display: none; }
+}
+
+@media (max-width: 640px) {
+  .glass-theme .dash-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .glass-theme .dash-search .kbd { display: none; }
+  .glass-theme .dash-search input { padding-right: 8px; }
+  .glass-theme .dash-top { flex-wrap: wrap; }
+  .glass-theme .dash-top { padding-inline: 10px; }
+  .glass-theme .dash-search { flex-basis: 100%; }
+  .glass-theme .chat-body, .glass-theme .chat-compose, .glass-theme .chat-head { padding-inline: 10px; }
+  .glass-theme .chat-head { flex-wrap: wrap; gap: 8px; }
+  .glass-theme .auth-card { padding-inline: 20px; }
+  .glass-theme .pill-nav a { padding-inline: 8px; white-space: nowrap; }
+  .glass-theme .marketing-nav .brand { padding-right: 0; }
+}
