@@ -1,138 +1,96 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { User, Building2, Mail, Eye, RefreshCw, ArrowRight } from 'lucide-react';
-import gsap from 'gsap';
+import { ArrowRight, Building2, CircleCheck, Eye, EyeOff, Mail, User } from 'lucide-react';
+import './account-setup.css';
 
-const strengthCols = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981'];
-
-function scorePassword(value) {
-  return (
-    (value.length >= 8) +
-    (/\d/.test(value) ? 1 : 0) +
-    (/[^\w\s]/.test(value) ? 1 : 0) +
-    (/[a-z]/.test(value) && /[A-Z]/.test(value) ? 1 : 0)
-  );
-}
-
-function SignupPage() {
-  const pageRef = useRef(null);
+export default function SignupPage() {
   const navigate = useNavigate();
+  const [password, setPassword] = useState('');
+  const [confirmation, setConfirmation] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [attempted, setAttempted] = useState(false);
+  const [googleNotice, setGoogleNotice] = useState(false);
+  const match = Boolean(password && password === confirmation);
 
-  useEffect(() => {
-    const root = pageRef.current;
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(
-      root.querySelector('.auth-card'),
-      { y: 24, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out', clearProps: 'all' }
-    );
-  }, []);
-  const [pw, setPw] = useState('password123');
-  const [pc, setPc] = useState('password123');
-  const score = scorePassword(pw);
-  const match = pc && pw === pc;
+  function submit(event) {
+    event.preventDefault();
+    setAttempted(true);
+    if (!match) return;
+    const fields = new FormData(event.currentTarget);
+    navigate('/setup', { state: { workspace: fields.get('workspace').trim() } });
+  }
 
   return (
-    <main className="auth-page" ref={pageRef}>
-      <form
-        className="auth-card fm card"
-        onSubmit={(e) => {
-          e.preventDefault();
-          navigate('/setup');
-        }}
-      >
-        <h1>Create Your Account</h1>
+    <main className="auth-page reference-auth">
+      <form className="auth-card reference-card signup-card" onSubmit={submit}>
+        <header>
+          <h1>Create Your Account</h1>
+          <p className="sub">Start sending and managing business SMS in minutes.</p>
+        </header>
 
-        <div className="field-row2" style={{ marginTop: 20 }}>
-          <div className="field" style={{ marginTop: 0 }}>
+        <div className="field-row2 signup-fields">
+          <div className="field">
             <label htmlFor="name">Full Name</label>
             <div className="input-wrap">
-              <input id="name" defaultValue="Alex Morgan" required />
-              <User className="input-icon" size={18} />
+              <input id="name" name="name" placeholder="Alex Morgan" autoComplete="name" required />
+              <User className="input-icon" size={16} aria-hidden="true" />
             </div>
           </div>
-          <div className="field" style={{ marginTop: 0 }}>
-            <label htmlFor="company">Company Name</label>
+          <div className="field">
+            <label htmlFor="company">Company / Workspace Name</label>
             <div className="input-wrap">
-              <input id="company" defaultValue="Acme Global Systems" required />
-              <Building2 className="input-icon" size={18} />
+              <input id="company" name="workspace" placeholder="Acme Global Systems" autoComplete="organization" required />
+              <Building2 className="input-icon" size={16} aria-hidden="true" />
             </div>
           </div>
         </div>
 
         <div className="field">
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">Work Email</label>
           <div className="input-wrap">
-            <input id="email" type="email" defaultValue="alex.morgan@company.com" required />
-            <Mail className="input-icon" size={18} />
+            <input id="email" type="email" placeholder="alex.morgan@company.com" autoComplete="email" required />
+            <Mail className="input-icon" size={16} aria-hidden="true" />
           </div>
         </div>
 
         <div className="field">
-          <div className="field-head">
-            <label htmlFor="pw">Password</label>
-            {pw && (
-              <span className="field-hint ok">
-                <span style={{ marginRight: 4 }}>●</span> Security Score: Strong
-              </span>
-            )}
-          </div>
+          <label htmlFor="pw">Password</label>
           <div className="input-wrap">
-            <input
-              id="pw"
-              type="password"
-              value={pw}
-              onChange={(e) => setPw(e.target.value)}
-              required
-            />
-            <Eye className="input-icon" size={18} />
-          </div>
-          <div className="strength-bar">
-            <i style={{ width: `${score * 25}%`, background: strengthCols[Math.max(score - 1, 0)] }} />
+            <input id="pw" type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={password}
+              onChange={(event) => setPassword(event.target.value)} required />
+            <button type="button" className="password-visibility" aria-label={showPassword ? 'Hide passwords' : 'Show passwords'}
+              onClick={() => setShowPassword(!showPassword)}>
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
           </div>
         </div>
 
         <div className="field">
-          <div className="field-head">
-            <label htmlFor="pc">Confirm Password</label>
-            {pc && match && <span className="field-hint ok">✓ Passwords match</span>}
-          </div>
+          <label htmlFor="pc">Confirm Password</label>
           <div className="input-wrap">
-            <input
-              id="pc"
-              type="password"
-              className={pc && !match ? 'bad' : ''}
-              value={pc}
-              onChange={(e) => setPc(e.target.value)}
-              required
-            />
-            <RefreshCw className="input-icon" size={18} />
+            <input id="pc" type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={confirmation}
+              onChange={(event) => setConfirmation(event.target.value)} aria-invalid={attempted && !match}
+              aria-describedby={attempted && !match ? 'password-error' : undefined} required />
+            {match && <CircleCheck className="input-icon password-match" size={17} aria-label="Passwords match" />}
           </div>
+          {attempted && !match && <p id="password-error" className="reference-error" role="alert">Passwords must match.</p>}
         </div>
 
         <label className="check-line">
-          <input type="checkbox" defaultChecked />
-          <span>
-            I agree to the <Link to="/terms" className="link-blue">Terms and Conditions</Link>,{' '}
-            <Link to="/privacy" className="link-blue">Privacy Policy</Link>
-          </span>
+          <input type="checkbox" required />
+          <span>I agree to the <Link to="/terms" className="link-blue">Terms and Conditions</Link>,{' '}
+            <Link to="/privacy" className="link-blue">Privacy Policy</Link></span>
         </label>
 
-        <button type="submit" className="btn-primary full">
-          Create Account <ArrowRight size={18} />
-        </button>
+        <button type="submit" className="btn-primary signup-submit">Create Account <ArrowRight size={15} /></button>
 
         <div className="divider-or">OR</div>
-        <button type="button" className="btn-google">
-          <span style={{ fontWeight: 700, color: '#4285F4' }}>G</span> Continue with Google
+        <button type="button" className="btn-google" onClick={() => setGoogleNotice(true)}>
+          <span className="google-letter" aria-hidden="true">G</span> Continue with Google
         </button>
-
-        <p className="auth-foot s">
-          Already have an account? <Link to="/login">Login →</Link>
-        </p>
+        {googleNotice && <p className="auth-foot" role="status">Google sign-in is unavailable in this preview.</p>}
+        <p className="auth-foot signup-login">Already have an account? <Link to="/login">Login ›</Link></p>
       </form>
     </main>
   );
 }
-
-export default SignupPage;

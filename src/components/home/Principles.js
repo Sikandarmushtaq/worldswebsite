@@ -1,23 +1,30 @@
-import { CalendarDays, Headphones, PackageCheck } from 'lucide-react';
+import { Headphones, Megaphone, UsersRound } from 'lucide-react';
+import { reveal, useHomeMotion } from './homeMotion';
 
-const cases = [
-  { title: 'Appointments', body: 'Send reminders and handle rescheduling by text.', icon: CalendarDays },
-  { title: 'Order updates', body: 'Let customers know when their order is ready for pickup.', icon: PackageCheck },
-  { title: 'Customer support', body: 'Keep the context when another teammate takes over a reply.', icon: Headphones },
+const teams = [
+  { title: 'Customer Support', description: 'Answer questions and handle follow-ups from a shared team inbox.', icon: Headphones, tone: 'lime' },
+  { title: 'Outbound Sales', description: 'Follow up with qualified leads from a verified business number.', icon: UsersRound, tone: 'violet' },
+  { title: 'SMS Marketing', description: 'Reconnect with opted-in customers through scheduled campaigns and offers.', icon: Megaphone, tone: 'amber' },
 ];
 
+function animateTeams(root) {
+  reveal(root, '.home-heading, .home-team', { stagger: 0.11, y: 22 });
+}
+
 export default function Principles() {
+  const scope = useHomeMotion(animateTeams);
+
   return (
-    <section className="landing-section team-section grid gap-6 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="teams-title" data-reveal>
-      <div className="section-heading">
-        <p className="landing-eyebrow">Use cases</p>
-        <h2 id="teams-title">Built for the messages your team sends every day.</h2>
+    <section id="customers" className="home-panel home-teams" aria-labelledby="customers-title" ref={scope}>
+      <div className="home-heading">
+        <h2 id="customers-title">Built for support, sales, and marketing.</h2>
       </div>
-      <div className="glass-surface case-list rounded-[2rem] px-5 sm:px-7">
-        {cases.map(({ title, body, icon: Icon }) => (
-          <article className="flex items-start gap-4 py-5" key={title}>
-            <span className="landing-icon"><Icon size={19} aria-hidden="true" /></span>
-            <div><h3>{title}</h3><p className="landing-muted mt-1">{body}</p></div>
+      <div className="home-three-up">
+        {teams.map(({ title, description, icon: Icon, tone }) => (
+          <article className="home-cell home-team" key={title}>
+            <Icon size={18} className="home-tone" data-tone={tone} aria-hidden="true" />
+            <h3>{title}</h3>
+            <p>{description}</p>
           </article>
         ))}
       </div>

@@ -1,98 +1,89 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Building2, Search, ArrowRight } from 'lucide-react';
-import gsap from 'gsap';
+import { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ArrowRight, Building2, Search } from 'lucide-react';
+import './account-setup.css';
 
-const numbers = ['(320) 301-8050', '(320) 402-9110', '(320) 519-8821'];
+const numbers = [
+  { number: '(320) 301-8050', description: 'Standard SMS, Toll-free available' },
+  { number: '(320) 402-9110', description: 'Popular in your area', popular: true },
+  { number: '(320) 803-5120', description: 'Local 10-digit SMS & MMS' },
+];
 
-function SetupPage() {
-  const pageRef = useRef(null);
+export default function SetupPage() {
   const navigate = useNavigate();
-  const [pick, setPick] = useState(0);
+  const { state } = useLocation();
+  const [query, setQuery] = useState('');
+  const [chosenNumber, setChosenNumber] = useState(numbers[0].number);
+  const digits = query.replace(/\D/g, '');
+  const visibleNumbers = numbers.filter(({ number }) => number.replace(/\D/g, '').startsWith(digits));
+  const activeNumber = visibleNumbers.some(({ number }) => number === chosenNumber) ? chosenNumber : '';
 
-  useEffect(() => {
-    const root = pageRef.current;
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(
-      root.querySelector('.auth-card'),
-      { y: 24, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: 'power2.out', clearProps: 'all' }
-    );
-  }, []);
+  function submit(event) {
+    event.preventDefault();
+    const workspaceName = new FormData(event.currentTarget).get('workspace').trim();
+    if (activeNumber && workspaceName) {
+      navigate('/dashboard', { state: { workspaceName, senderNumber: `+1 ${activeNumber}` } });
+    }
+  }
 
   return (
-    <main className="auth-page" ref={pageRef}>
-      <div className="auth-card wide fm card">
-        <h1>Set Up Your Messaging Workspace</h1>
-        <p className="sub s">Name your workspace and choose a phone number to get started sending SMS.</p>
+    <main className="auth-page reference-auth">
+      <form className="auth-card reference-card setup-card" onSubmit={submit}>
+        <header>
+          <h1>Set Up Your Messaging Workspace</h1>
+          <p className="sub">Name your workspace and choose a phone number to get started sending SMS.</p>
+        </header>
 
         <div className="field">
           <label htmlFor="ws">Workspace Name</label>
           <div className="input-wrap">
-            <input id="ws" defaultValue="Acme Systems Messaging" />
-            <Building2 className="input-icon" size={18} />
+            <input id="ws" name="workspace" defaultValue={state?.workspace || ''}
+              placeholder="Acme Systems Messaging" required />
+            <Building2 className="input-icon" size={16} aria-hidden="true" />
           </div>
         </div>
 
-        <div className="field">
-          <label>Select Your Business SMS Number</label>
+        <fieldset className="field setup-number-field">
+          <legend>Select Your Business SMS Number</legend>
           <div className="setup-filter">
-            <select defaultValue="us">
-              <option value="us">🇺🇸 United States (+1)</option>
+            <select aria-label="Country calling code" defaultValue="us">
+              <option value="us">United States (+1)</option>
             </select>
-            <div className="input-wrap">
-              <input type="search" placeholder="Search area code (e.g. 320)" />
-              <Search className="input-icon" size={18} />
+            <div className="input-wrap setup-search">
+              <Search className="input-icon" size={17} aria-hidden="true" />
+              <input type="search" aria-label="Search area code" placeholder="Search area code (e.g. 320)"
+                value={query} onChange={(event) => setQuery(event.target.value)} />
             </div>
           </div>
           <div className="num-list">
-            {numbers.map((num, i) => (
-              <button
-                key={num}
-                type="button"
-                className={`num-pick ${pick === i ? 'on' : ''}`}
-                onClick={(e) => {
-                  setPick(i);
-                  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    gsap.fromTo(e.currentTarget, { scale: 0.96 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' });
-                  }
-                }}
-              >
-                <span className="radio-dot" />
-                <span style={{ flex: 1 }}>
-                  <strong style={{ display: 'block', color: 'var(--text)' }}>{num}</strong>
-                  <small className="s">Standard SMS · Toll-free available</small>
+            {visibleNumbers.map(({ number, description, popular }) => (
+              <label className={`num-pick${number === activeNumber ? ' on' : ''}`} key={number}>
+                <input type="radio" className="sr-only" name="number" value={number}
+                  checked={number === activeNumber} onChange={() => setChosenNumber(number)} />
+                <span className="number-title">
+                  <span className="radio-dot" aria-hidden="true" />
+                  <strong>{number}</strong>
+                  {number === activeNumber && <span className="badge-green">Selected</span>}
                 </span>
-                {pick === i && (
-                  <span className="badge-green" style={{ fontSize: 10 }}>
-                    select
-                  </span>
-                )}
-              </button>
+                <small className={popular ? 's popular-number' : 's'}>{description}</small>
+              </label>
             ))}
+            {!visibleNumbers.length && <p className="s" role="status">No numbers match this area code.</p>}
           </div>
-          <small className="s" style={{ display: 'block', marginTop: 10 }}>
-            You can change or add more numbers later in Settings.
-          </small>
-        </div>
+          <small className="s setup-hint">You can change or add more numbers later in Settings.</small>
+        </fieldset>
 
         <div className="setup-actions">
           <div>
-            <Link to="/dashboard" className="link-blue">
-              Skip Setup →
-            </Link>
+            <Link to="/dashboard" className="link-blue">Skip Setup ›</Link>
             <span className="s"> or </span>
-            <Link to="/signup" className="link-blue">
-              Go Back
-            </Link>
+            <Link to="/signup">Go Back</Link>
           </div>
-          <button type="button" className="btn-primary" onClick={() => navigate('/dashboard')}>
-            Confirm &amp; Claim Number <ArrowRight size={18} />
+          <button type="submit" className="btn-primary" disabled={!activeNumber}>
+            Confirm &amp; Claim Number <ArrowRight size={15} />
           </button>
         </div>
-      </div>
+      </form>
     </main>
   );
 }
-
-export default SetupPage;

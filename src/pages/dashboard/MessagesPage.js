@@ -1,267 +1,183 @@
 import { useEffect, useRef, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import {
-  Search,
-  Plus,
-  Send,
-  Phone,
-  Paperclip,
-  Smile,
-  FileText,
-  Clock,
-  Star,
-  Info,
-  CheckCheck,
-  ChevronLeft,
-} from 'lucide-react';
-import gsap from 'gsap';
+import { Search, CheckCheck, ChevronLeft, Clock, FileText, Paperclip, Send, Smile, SquarePen, UserRound } from 'lucide-react';
+import { smsCount } from './SmsComposer';
+import './messages.css';
 
 const tabs = ['All', 'Unread', 'Scheduled'];
-
 const contacts = [
-  {
-    id: 'js',
-    av: 'JS',
-    name: 'John Stevenson',
-    phone: '+1 (929) 655-0922',
-    preview: 'Sounds good. 👍 We will confirm the shipment…',
-    time: 'Just now',
-    unread: true,
-  },
-  {
-    id: 'sc',
-    av: 'SC',
-    name: 'Sarah Chen',
-    phone: '+1 (470) 399-0112',
-    preview: 'Thanks! Received the code.',
-    time: '3:18 PM',
-  },
-  {
-    id: 'du',
-    av: 'DU',
-    name: 'Delivery Update',
-    phone: '+1 (212) 555-0182',
-    preview: 'Arriving today by 9–10 AM.',
-    time: '3:18 PM',
-    unread: true,
-  },
-  {
-    id: 'su',
-    av: 'SU',
-    name: 'Subscriber',
-    phone: '+1 (213) 555-0170',
-    preview: 'When does the new program launch?',
-    time: 'Mon',
-    unread: true,
-  },
+  { name: 'John Stevenson', initials: 'JS', phone: '(855) 909-8918', preview: 'All SMS queues are active and ready.', time: '10:18 AM' },
+  { name: 'Sarah Chen', initials: 'SC', phone: '(210) 239-2619', preview: 'Confirmed the webhook payload format.', time: 'Nov 20' },
+  { name: 'Marcus Vance', initials: 'MV', phone: '(260) 239-0369', preview: 'Order #3912 delivery confirmed.', time: 'Oct 19' },
+  { name: 'Elena Rostova', initials: 'ER', phone: '(385) 402-6077', preview: 'Thanks for the quick status update!', time: 'Oct 19' },
+];
+const john = contacts[0];
+const johnMessages = [
+  { id: 'in-1', text: "Hey, quick check—is the SMS gateway ready for tomorrow's scheduled maintenance alert?", time: '10:12 AM' },
+  { id: 'out-1', text: 'Hi John, yes—our +1 (320) 301-8050 sender route is verified and queued for 9:00 AM EST.', time: '10:15 AM', outgoing: true, by: 'Sent by john' },
+  { id: 'in-2', text: "Perfect. Reminder from John Stevenson: all SMS queues are active and ready for tomorrow's batch.", time: '10:18 AM' },
 ];
 
-const seedMsgs = [
-  { id: 1, me: false, text: "Hi! I'd like to know more about the new program you mentioned in your last SMS.", time: '10:02 AM' },
-  { id: 2, me: true, text: 'Of course! The new program starts next Monday — I can send you the full details and a quick signup link.', time: '10:04 AM', by: 'Haseeb' },
-  { id: 3, me: false, text: "That would be great. I'm mostly interested in pricing and what's included.", time: '10:05 AM' },
-  { id: 4, me: true, text: 'Pricing starts at $49/mo and includes unlimited SMS to your list, templates, and inbox.', time: '10:07 AM', by: 'Haseeb' },
-  { id: 'd1', date: true, text: 'Nov 22, 2026' },
-  { id: 5, me: false, text: 'Yes please. Also, when does the new program launch?', time: '10:08 AM' },
-];
+function phoneKey(phone) {
+  return phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+}
 
-function MessagesPage() {
-  const pageRef = useRef(null);
-  const { openNewSms } = useOutletContext() || {};
+const formatTime = (date) => date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+export default function MessagesPage() {
+  const { openNewSms, senderNumber, previewMessages, addPreviewMessage } = useOutletContext();
   const [tab, setTab] = useState('All');
+  const [query, setQuery] = useState('');
+  const [active, setActive] = useState(phoneKey(john.phone));
+  const [threadOpen, setThreadOpen] = useState(false);
+  const [unread, setUnread] = useState(() => contacts.slice(0, 3).map(({ phone }) => phoneKey(phone)));
+  const [drafts, setDrafts] = useState({});
+  const [showContact, setShowContact] = useState(false);
+  const [scheduleOpen, setScheduleOpen] = useState(false);
+  const [sendError, setSendError] = useState('');
+  const chatBodyRef = useRef(null);
+  const draft = drafts[active] || '';
+  const threads = new Map(contacts.map((contact) => [phoneKey(contact.phone), { ...contact, messages: [] }]));
+
+  for (const message of previewMessages) {
+    const key = phoneKey(message.phone);
+    const contact = threads.get(key) || { name: message.phone, phone: message.phone, initials: 'SMS', messages: [] };
+    contact.messages.push(message);
+    threads.set(key, { ...contact, preview: message.body, time: message.scheduledFor ? 'Scheduled' : formatTime(message.createdAt) });
+  }
+
+  const contact = threads.get(active);
+  const shown = [...threads].filter(([id, item]) => {
+    const matchesTab = tab === 'All' || (tab === 'Unread' && unread.includes(id))
+      || (tab === 'Scheduled' && item.messages.some((message) => message.scheduledFor));
+    return matchesTab && `${item.name} ${item.phone} ${item.preview}`.toLowerCase().includes(query.trim().toLowerCase());
+  });
+  const original = contacts.find((item) => item.phone === contact.phone);
+  const seed = original === john ? johnMessages
+    : original ? [{ id: 'seed', text: original.preview, time: original.time }] : [];
+  const messages = [...seed, ...contact.messages.map((message) => ({
+    id: message.id, text: message.body, outgoing: true,
+    time: message.scheduledFor ? `Scheduled · ${message.scheduledFor.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}` : formatTime(message.createdAt),
+    by: message.scheduledFor ? null : 'Preview',
+  }))];
+  const canMarkRead = unread.includes(active);
 
   useEffect(() => {
-    const root = pageRef.current;
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.from(root.querySelectorAll('.msg-list-col, .msg-chat-col'), {
-      y: 12,
-      opacity: 0,
-      stagger: 0.08,
-      duration: 0.4,
-      clearProps: 'all',
-    });
-  }, []);
-  const [active, setActive] = useState('js');
-  const [threadOpen, setThreadOpen] = useState(false);
-  const [msgs, setMsgs] = useState(seedMsgs);
-  const [draft, setDraft] = useState('');
+    const body = chatBodyRef.current;
+    if (body) body.scrollTop = body.scrollHeight;
+  }, [active, threadOpen, messages.length]);
 
-  const activeContact = contacts.find((c) => c.id === active) || contacts[0];
+  function setDraft(value) {
+    setDrafts((values) => ({ ...values, [active]: value }));
+  }
 
-  const send = () => {
-    const text = draft.trim();
-    if (!text) return;
-    const id = Date.now();
-    setMsgs((m) => [...m, { id, me: true, text, time: 'Just now', by: 'You' }]);
-    setDraft('');
-    requestAnimationFrame(() => {
-      const el = pageRef.current?.querySelector('.msg-bubble.me:last-of-type');
-      if (el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        gsap.from(el, { y: 20, scale: 0.9, opacity: 0, duration: 0.4, ease: 'back.out(2)' });
-      }
-    });
-  };
-
-  const pick = (id) => {
+  function pick(id) {
     setActive(id);
     setThreadOpen(true);
-    if (!pageRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    pageRef.current.querySelectorAll('.msg-bubble').forEach((el, i) => {
-      gsap.from(el, { y: 10, opacity: 0, delay: i * 0.04, duration: 0.35, clearProps: 'all' });
-    });
-  };
+    setShowContact(false);
+    setScheduleOpen(false);
+    setSendError('');
+  }
+
+  function send(event) {
+    event.preventDefault();
+    if (!draft.trim()) return;
+    const value = new FormData(event.currentTarget).get('schedule');
+    const scheduledFor = value ? new Date(value) : null;
+    if (scheduleOpen && !(scheduledFor?.getTime() > Date.now())) {
+      setSendError('Choose a time in the future.');
+      return;
+    }
+    addPreviewMessage({ phone: contact.phone, body: draft.trim(), scheduledFor });
+    setDraft('');
+    setScheduleOpen(false);
+    setSendError('');
+  }
 
   return (
-    <div ref={pageRef} className={`msg-layout${threadOpen ? ' thread-open' : ''}`}>
-      <aside className="msg-list-col">
+    <div className={`msg-layout reference-inbox${threadOpen ? ' thread-open' : ''}`}>
+      <aside className="msg-list-col" aria-label="Inbox conversations">
         <div className="inbox-head">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-            <h2 className="page-title" style={{ fontSize: 18 }}>
-              Inbox <span className="status-pill" style={{ fontSize: 10, marginLeft: 6 }}>3 unread</span>
-            </h2>
-            <button type="button" className="btn-primary" style={{ padding: '8px 12px', fontSize: 13 }} onClick={() => openNewSms?.()}>
-              <Plus size={16} /> New SMS
-            </button>
+          <div className="inbox-heading">
+            <h1>Inbox {unread.length > 0 && <span className="inbox-unread-count">{unread.length} unread</span>}</h1>
+            <button type="button" className="btn-primary" onClick={() => openNewSms()}><SquarePen size={14} /> New SMS</button>
           </div>
-          <div className="input-wrap" style={{ marginTop: 12 }}>
-            <input type="search" placeholder="Search conversations..." style={{ paddingLeft: 14, width: '100%' }} />
-            <Search className="input-icon" size={16} />
+          <div className="inbox-search">
+            <Search size={16} aria-hidden="true" />
+            <input type="search" aria-label="Search conversations" placeholder="Search conversations…" value={query}
+              onChange={(event) => setQuery(event.target.value)} />
           </div>
-          <div className="inbox-tabs">
-            {tabs.map((t) => (
-              <button key={t} type="button" className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
-                {t}
-              </button>
-            ))}
+          <div className="inbox-tabs" role="group" aria-label="Filter conversations">
+            {tabs.map((item) => <button type="button" key={item} aria-pressed={tab === item} onClick={() => setTab(item)}>{item}</button>)}
           </div>
         </div>
         <div className="conv-scroll">
-          {contacts.map((c) => (
-            <button type="button" key={c.id} className={`conv-item ${active === c.id ? 'on' : ''}`} onClick={() => pick(c.id)}>
-              <span className="av">{c.av}</span>
+          {shown.map(([id, item]) => (
+            <button type="button" key={id} className={`conv-item${active === id ? ' on' : ''}`} aria-pressed={active === id} onClick={() => pick(id)}>
+              <span className="av">{item.initials}</span>
               <span className="conv-meta">
-                <span className="conv-top">
-                  <strong>{c.name}</strong>
-                  <span className="s">{c.time}</span>
-                </span>
-                <small className="s" style={{ display: 'block' }}>
-                  {c.phone}
-                </small>
-                <small className="s" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {c.preview}
-                </small>
+                <span className="conv-top"><strong>{item.name}</strong><time>{item.time}</time></span>
+                <small className="s block">{item.phone}</small>
+                <small className="conv-excerpt">{item.preview}</small>
               </span>
-              {c.unread && (
-                <span
-                  style={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: '50%',
-                    background: 'var(--blue)',
-                    flexShrink: 0,
-                    marginTop: 6,
-                  }}
-                />
-              )}
+              {unread.includes(id) && <span className="conv-unread" aria-label="Unread" />}
             </button>
           ))}
+          {!shown.length && <p className="inbox-empty" role="status">No conversations found.</p>}
         </div>
-        <div className="inbox-foot">
-          <span>
-            From: <strong>+1 (320) 301-8050</strong>
-          </span>
-          <span>
-            <span style={{ color: 'var(--green)' }}>● </span>1,250 credits left
-          </span>
-        </div>
+        <footer className="inbox-foot"><span>From: {senderNumber}</span><span className="glass-accent">● 1,250 left</span></footer>
       </aside>
 
-      <section className="msg-chat-col">
+      <section className="msg-chat-col" aria-label={`Conversation with ${contact.name}`}>
         <header className="chat-head">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <button type="button" className="inbox-back btn-outline !p-2" aria-label="Back to inbox" onClick={() => setThreadOpen(false)}>
-              <ChevronLeft size={18} />
-            </button>
-            <span className="av">{activeContact.av}</span>
+          <div className="chat-contact">
+            <button type="button" className="inbox-back btn-outline" aria-label="Back to inbox" onClick={() => setThreadOpen(false)}><ChevronLeft size={18} /></button>
+            <span className="av">{contact.initials}</span>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <strong>{activeContact.name}</strong>
-                <span className="status-pill">Active</span>
-              </div>
-              <small className="s">{activeContact.phone} · Opted in</small>
+              <div className="chat-contact-name"><h2>{contact.name}</h2><span className="chat-active">● Active</span></div>
+              <small className="s">{contact.phone}{contact.initials !== 'SMS' && ' · Opted in'}</small>
             </div>
           </div>
-          <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-            <button type="button" className="btn-outline" style={{ padding: '8px 12px', display: 'flex', gap: 6, alignItems: 'center' }}>
-              <Phone size={16} color="var(--green)" /> Call
-            </button>
-            <button type="button" className="btn-outline" style={{ padding: 8 }}>
-              <Search size={16} />
-            </button>
-            <button type="button" className="btn-outline" style={{ padding: 8 }}>
-              <Info size={16} />
-            </button>
-            <button type="button" className="btn-outline" style={{ padding: 8 }}>
-              <Star size={16} />
+          <div className="chat-actions">
+            <button type="button" className="btn-outline" disabled={!canMarkRead}
+              onClick={() => setUnread((current) => current.filter((id) => id !== active))}><CheckCheck size={15} /> Mark Read</button>
+            <button type="button" className="btn-outline" aria-expanded={showContact} onClick={() => setShowContact(!showContact)}>
+              <UserRound size={14} /> View Contact
             </button>
           </div>
         </header>
+        {showContact && <div className="chat-contact-details"><strong>{contact.name}</strong><span>{contact.phone}</span></div>}
 
-        <div className="chat-body">
-          {msgs.map((m) =>
-            m.date ? (
-              <div key={m.id} className="msg-date">
-                {m.text}
-              </div>
-            ) : (
-              <div key={m.id} className={`msg-bubble ${m.me ? 'me' : ''}`}>
-                {m.text}
-                <small>
-                  {m.me ? (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      Sent by {m.by} <CheckCheck size={12} />
-                    </span>
-                  ) : (
-                    m.time
-                  )}
-                </small>
-              </div>
-            )
-          )}
+        <div className="chat-body" ref={chatBodyRef}>
+          {active === phoneKey(john.phone) && <div className="msg-date"><span>Nov 22, 2026</span></div>}
+          {messages.map(({ id, text, time, outgoing, by }) => (
+            <div key={id} className={`chat-message${outgoing ? ' outgoing' : ''}`}>
+              <div className={`msg-bubble${outgoing ? ' me' : ''}`}>{text}</div>
+              <div className="bubble-meta">{by && `${by} • `}{time}{outgoing && by && <CheckCheck size={13} aria-hidden="true" />}</div>
+            </div>
+          ))}
         </div>
 
-        <footer className="chat-compose">
-          <div className="chat-toolbar">
-            <button type="button" aria-label="Attach">
-              <Paperclip size={18} />
-            </button>
-            <button type="button" aria-label="Emoji">
-              <Smile size={18} />
-            </button>
-            <button type="button" aria-label="Template">
-              <FileText size={18} />
-            </button>
-          </div>
-          <textarea
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            placeholder={`Type an SMS reply to ${activeContact.name}...`}
-          />
+        <form className="chat-compose" onSubmit={send}>
+          <textarea aria-label={`Reply to ${contact.name}`} placeholder={`Type an SMS reply to ${contact.name}…`}
+            value={draft} onChange={(event) => setDraft(event.target.value)} />
+          {scheduleOpen && <div className="reply-schedule"><label htmlFor="reply-schedule">Schedule for</label><input id="reply-schedule" name="schedule" type="datetime-local" required /></div>}
+          {sendError && <p className="reply-error" role="alert">{sendError}</p>}
           <div className="compose-foot">
-            <label className="compose-schedule">
-              <input type="checkbox" /> <Clock size={14} /> Schedule
-            </label>
-            <span className="s">
-              {draft.length} / 160 · {Math.max(1, Math.ceil(draft.length / 160))} SMS
-            </span>
-            <button type="button" className="btn-primary" style={{ display: 'flex', alignItems: 'center', gap: 6 }} onClick={send}>
-              Send SMS <Send size={16} />
-            </button>
+            <div className="chat-toolbar">
+              <button type="button" disabled title="Attachments are unavailable for SMS" aria-label="Attach file (unavailable for SMS)"><Paperclip size={16} /></button>
+              <button type="button" aria-label="Add a smile emoji" onClick={() => setDraft(`${draft}🙂`)}><Smile size={16} /></button>
+              <button type="button" aria-label="Insert reply template" onClick={() => setDraft(`${draft ? `${draft}\n` : ''}Thanks for reaching out. We’ll get back to you shortly.`)}><FileText size={16} /></button>
+              <button type="button" className="compose-schedule" aria-pressed={scheduleOpen} onClick={() => { setScheduleOpen(!scheduleOpen); setSendError(''); }}>
+                <Clock size={15} /> Schedule
+              </button>
+            </div>
+            <div className="compose-send"><span className="s">{smsCount(draft)}</span>
+              <button type="submit" className="btn-primary" disabled={!draft.trim()}>{scheduleOpen ? 'Schedule SMS' : 'Send SMS'} <Send size={15} /></button>
+            </div>
           </div>
-        </footer>
+        </form>
       </section>
     </div>
   );
 }
-
-export default MessagesPage;

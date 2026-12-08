@@ -1,31 +1,20 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { reveal, useHomeMotion } from './homeMotion';
 
-const plans = [
-  { name: 'Starter', price: 'Free', note: 'Try a business number and the shared inbox.' },
-  { name: 'Team', price: '$49', note: 'Run campaigns, save templates, and share replies.', highlighted: true },
-  { name: 'Scale', price: 'Custom', note: 'Get more sending volume, extra numbers, and support.' },
-];
+function animateCallToAction(root) {
+  reveal(root, '.home-cta-content > *', { y: 24, stagger: 0.12 });
+}
 
 export default function Pricing() {
+  const scope = useHomeMotion(animateCallToAction);
+
   return (
-    <section id="pricing" className="landing-section" aria-labelledby="pricing-title" data-reveal>
-      <div className="section-heading">
-        <p className="landing-eyebrow">Pricing</p>
-        <h2 id="pricing-title">Choose a plan for your team.</h2>
-        <p className="landing-muted mt-3">SMS credits are used when you send.</p>
-      </div>
-      <div className="glass-surface landing-divisions grid overflow-hidden rounded-[2rem] md:grid-cols-3">
-        {plans.map(({ name, price, note, highlighted }) => (
-          <article key={name} className={`flex flex-col p-6 sm:p-8${highlighted ? ' plan-featured' : ''}`}>
-            <h3>{name}</h3>
-            <p className="plan-price my-3">{price}</p>
-            <p className="landing-muted mb-6 grow">{note}</p>
-            <Link to="/signup" className={`landing-button ${highlighted ? 'btn-primary' : 'btn-outline'}`}>
-              Create account <ArrowUpRight size={16} />
-            </Link>
-          </article>
-        ))}
+    <section id="pricing" className="home-panel home-cta" aria-labelledby="pricing-title" ref={scope}>
+      <div className="home-cta-content">
+        <h2 id="pricing-title">Ready to start messaging your customers?</h2>
+        <p>Start with a business number and a shared inbox. SMS credits are used when you send.</p>
+        <Link to="/signup" className="btn-primary site-primary">Create free account <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
     </section>
   );

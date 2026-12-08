@@ -1,23 +1,27 @@
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
+import { reveal, useHomeMotion } from './homeMotion';
 
 const questions = [
-  { question: 'Can our team answer replies together?', answer: 'The shared inbox keeps incoming messages and conversation history in one place for your team.' },
-  { question: 'Can we reuse campaign messages?', answer: 'Yes. Save frequently used messages as templates, then personalize them before sending.' },
+  { question: 'Can our team answer replies together?', answer: 'Yes. The shared inbox keeps incoming messages and the conversation history in one place for your team.' },
+  { question: 'Can we reuse campaign messages?', answer: 'Yes. Save frequently used messages as templates and personalize them before sending.' },
   { question: 'When are SMS credits used?', answer: 'Credits are consumed when you send SMS.' },
 ];
 
+function animateQuestions(root) {
+  reveal(root, '.home-heading, details', { y: 18 });
+}
+
 export default function Help() {
+  const scope = useHomeMotion(animateQuestions);
+
   return (
-    <section className="landing-section grid gap-6 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="help-title" data-reveal>
-      <div className="section-heading">
-        <p className="landing-eyebrow">FAQ</p>
-        <h2 id="help-title">Before you send.</h2>
-      </div>
-      <div className="glass-surface landing-faq rounded-[2rem] px-5 sm:px-7">
+    <section id="questions" className="home-help" aria-labelledby="questions-title" ref={scope}>
+      <div className="home-heading"><h2 id="questions-title">Common questions</h2></div>
+      <div className="home-questions">
         {questions.map(({ question, answer }) => (
-          <details key={question}>
-            <summary>{question} <ChevronDown size={18} aria-hidden="true" /></summary>
-            <p className="landing-muted pb-5">{answer}</p>
+          <details className="home-panel" key={question}>
+            <summary>{question}<Plus size={17} aria-hidden="true" /></summary>
+            <p>{answer}</p>
           </details>
         ))}
       </div>

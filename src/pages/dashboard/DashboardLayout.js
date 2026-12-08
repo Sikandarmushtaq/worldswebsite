@@ -1,201 +1,150 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
-  LayoutDashboard,
-  MessageSquare,
-  Megaphone,
-  LayoutTemplate,
-  Contact,
-  MoreHorizontal,
-  LifeBuoy,
-  Settings,
-  Search,
-  Bell,
-  LayoutGrid,
-  X,
-  Send,
-  ChevronLeft,
-  Zap,
-  PanelLeftClose,
-  PanelLeftOpen,
+  LayoutDashboard, MessageSquare, Send, Files, Users,
+  CircleHelp, Settings, Search, LayoutGrid, Zap, Pin, PinOff,
 } from 'lucide-react';
-import gsap from 'gsap';
+import NotificationsMenu from './NotificationsMenu';
+import SmsComposer from './SmsComposer';
+import './workspace.css';
+import './workflow.css';
 
 const navMain = [
   { to: '/dashboard', end: true, label: 'Dashboard', icon: LayoutDashboard },
   { to: '/dashboard/messages', label: 'Messages', icon: MessageSquare },
-  { to: '/dashboard/bulk-sms', label: 'Bulk SMS', icon: Megaphone },
-  { to: '/dashboard/templates', label: 'Templates', icon: LayoutTemplate },
-  { to: '/dashboard/contacts', label: 'Contacts', icon: Contact },
-  { to: '/dashboard/more', label: 'More', icon: MoreHorizontal },
+  { to: '/dashboard/bulk-sms', label: 'Bulk SMS', icon: Send },
+  { to: '/dashboard/templates', label: 'Templates', icon: Files },
+  { to: '/dashboard/contacts', label: 'Contacts', icon: Users },
 ];
 
 const navBottom = [
-  { to: '/dashboard/support', label: 'Support', icon: LifeBuoy },
+  { to: '/dashboard/support', label: 'Support', icon: CircleHelp },
   { to: '/dashboard/settings', label: 'Settings', icon: Settings },
 ];
 
-function DashboardLayout() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [smsText, setSmsText] = useState('');
-  const [collapsed, setCollapsed] = useState(false);
-  const modalRef = useRef(null);
-  const toastRef = useRef(null);
-  const { pathname } = useLocation();
+const sidebarPinKey = 'bitchat-dashboard-sidebar-pinned';
+
+function readSidebarPin() {
+  try {
+    const saved = window.localStorage.getItem(sidebarPinKey);
+    if (saved === 'true' || saved === 'false') return saved === 'true';
+  } catch {
+    // Use the viewport default when browser storage is unavailable.
+  }
+  return window.innerWidth > 900;
+}
+
+export default function DashboardLayout({ themeSwitch }) {
+  const { pathname, state } = useLocation();
+  const [smsRecipient, setSmsRecipient] = useState(null);
+  const [pinned, setPinned] = useState(readSidebarPin);
+  const [senderNumber] = useState(state?.senderNumber || '+1 (320) 301-8050');
+  const [workspaceName] = useState(state?.workspaceName || 'SMS workspace');
+  const [previewMessages, setPreviewMessages] = useState([]);
+  const [notice, setNotice] = useState(null);
+  const searchRef = useRef(null);
+  const nextMessageId = useRef(0);
   const isMessages = pathname.includes('/messages');
 
   useEffect(() => {
     document.body.classList.add('app');
-    return () => document.body.classList.remove('app');
+    function focusSearch(event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchRef.current?.focus();
+      }
+    }
+    document.addEventListener('keydown', focusSearch);
+    return () => {
+      document.body.classList.remove('app');
+      document.removeEventListener('keydown', focusSearch);
+    };
   }, []);
 
   useEffect(() => {
-    if (!modalOpen || !modalRef.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(
-      modalRef.current,
-      { y: 24, opacity: 0, filter: 'blur(10px)' },
-      { y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.7, ease: 'power2.out', clearProps: 'filter' }
-    );
-  }, [modalOpen]);
+    if (!notice) return undefined;
+    const timer = window.setTimeout(() => setNotice(null), 3500);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
 
-  const closeModal = () => setModalOpen(false);
-  const sendModal = () => {
-    closeModal();
-    setSmsText('');
-    if (toastRef.current) {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        toastRef.current.style.opacity = 1;
-      } else {
-        gsap.fromTo(
-          toastRef.current,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.4, yoyo: true, repeat: 1, repeatDelay: 1.6 }
-        );
-      }
+  function addPreviewMessage({ phone, body, scheduledFor = null }) {
+    const message = { phone, body, scheduledFor, id: ++nextMessageId.current, createdAt: new Date() };
+    setPreviewMessages((current) => [...current, message]);
+  }
+
+  function toggleSidebarPin() {
+    const next = !pinned;
+    setPinned(next);
+    try {
+      window.localStorage.setItem(sidebarPinKey, String(next));
+    } catch {
+      // The pin still works for the current dashboard session.
     }
-  };
+  }
 
   return (
     <div className="dash-shell">
-      <aside className={`dash-side glass-surface${collapsed ? ' is-collapsed' : ''}`} aria-label="Workspace navigation">
+      <nav className={`dash-side${pinned ? '' : ' is-collapsed'}`} aria-label="Workspace navigation">
         <div className="dash-brand-row flex items-center justify-between gap-2">
-          <Link to="/" className="dash-brand flex items-center gap-3" aria-label="BitChat home">
-            <span className="brand-mark !h-10 !w-10"><Zap size={19} fill="currentColor" /></span>
-            <span className="side-label"><strong className="block text-lg leading-tight">BitChat</strong><small className="s">SMS workspace</small></span>
+          <Link to="/" className="dash-brand flex min-w-0 items-center gap-3" aria-label="BitChat home">
+            <span className="brand-mark !h-10 !w-10 shrink-0"><Zap size={19} fill="currentColor" /></span>
+            <span className="side-label min-w-0"><strong className="block text-lg leading-tight">BitChat</strong><small className="s block truncate">{workspaceName}</small></span>
           </Link>
-          <button type="button" className="side-toggle" onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
-            {collapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
-          </button>
+          <div className="dashboard-pin-control">
+            <button type="button" className="dashboard-pin" onClick={toggleSidebarPin}
+              aria-label={pinned ? 'Unpin sidebar' : 'Pin sidebar'} aria-expanded={pinned}
+              aria-controls="dashboard-sidebar-links" aria-describedby="dashboard-pin-tip">
+              {pinned ? <PinOff size={17} aria-hidden="true" /> : <Pin size={17} aria-hidden="true" />}
+            </button>
+            <span className="dashboard-pin-tip" id="dashboard-pin-tip" role="tooltip">
+              {pinned ? 'Collapse to icons and make more room.' : 'Keep the sidebar open with labels.'}
+            </span>
+          </div>
         </div>
-        <p className="side-heading side-label">Workspace</p>
-        {navMain.map((item) => (
-          <NavLink key={item.to} to={item.to} end={item.end} aria-label={item.label} className={({ isActive }) => `glass-nav-link${isActive ? ' on' : ''}`}>
-            <item.icon size={18} />
-            <span className="side-label">{item.label}</span>
-          </NavLink>
-        ))}
-        <div className="side-bottom">
-          {navBottom.map((item) => (
-            <NavLink key={item.to} to={item.to} aria-label={item.label} className={({ isActive }) => `glass-nav-link${isActive ? ' on' : ''}`}>
-              <item.icon size={18} />
-              <span className="side-label">{item.label}</span>
+        <div className="dash-nav-links" id="dashboard-sidebar-links">
+          {navMain.map(({ to, end, label, icon: Icon }) => (
+            <NavLink key={to} to={to} end={end} aria-label={label} className={({ isActive }) => `glass-nav-link${isActive ? ' on' : ''}`}>
+              <Icon size={18} aria-hidden="true" />
+              <span className="side-label">{label}</span>
             </NavLink>
           ))}
+          <div className="side-bottom">
+            {navBottom.map(({ to, label, icon: Icon }) => (
+              <NavLink key={to} to={to} aria-label={label} className={({ isActive }) => `glass-nav-link${isActive ? ' on' : ''}`}>
+                <Icon size={18} aria-hidden="true" />
+                <span className="side-label">{label}</span>
+              </NavLink>
+            ))}
+          </div>
         </div>
-      </aside>
+      </nav>
 
       <div className="dash-main">
         <header className="dash-top glass-surface">
           <div className="dash-search">
-            <Search size={18} />
-            <input type="search" aria-label="Search workspace" placeholder="Search messages, contacts, or campaigns..." />
+            <Search size={17} aria-hidden="true" />
+            <input ref={searchRef} type="search" aria-label="Search workspace" placeholder="Search messages, contacts, or campaigns" />
             <span className="kbd">Ctrl K</span>
           </div>
           <div className="dash-top-actions">
-            <button type="button" className="btn-outline" style={{ padding: 8, borderRadius: 99, position: 'relative' }}>
-              <Bell size={18} />
-              <span
-                style={{
-                  position: 'absolute',
-                  top: 6,
-                  right: 6,
-                  width: 8,
-                  height: 8,
-                  background: 'var(--blue)',
-                  borderRadius: '50%',
-                  border: '2px solid white',
-                }}
-              />
-            </button>
+            {themeSwitch}
+            <NotificationsMenu />
             <Link to="/" className="btn-outline gap-2" aria-label="Open home page">
-              <LayoutGrid size={16} /> <span className="hidden sm:inline">Portal</span>
+              <LayoutGrid size={16} aria-hidden="true" /> <span className="hidden sm:inline">Portal</span>
             </Link>
           </div>
         </header>
 
-        <section className={`dash-content${isMessages ? ' is-messages' : ''}`}>
-          <Outlet context={{ openNewSms: () => setModalOpen(true) }} />
-        </section>
+        <main className={`dash-content${isMessages ? ' is-messages' : ''}`}>
+          <Outlet context={{ openNewSms: (phone = '', body = '') => setSmsRecipient({ phone, body }), senderNumber, previewMessages, addPreviewMessage }} />
+        </main>
       </div>
 
-      {modalOpen && (
-        <div className="ov" role="presentation" onClick={(e) => e.target === e.currentTarget && closeModal()}>
-          <div className="modal-card" ref={modalRef} role="dialog" aria-modal="true">
-            <div className="modal-head">
-              <div className="modal-head-title">
-                <button type="button" onClick={closeModal} aria-label="Back">
-                  <ChevronLeft size={22} color="var(--muted)" />
-                </button>
-                <h3 style={{ fontSize: 20, fontWeight: 700 }}>New SMS</h3>
-              </div>
-              <button type="button" onClick={closeModal} aria-label="Close">
-                <X size={22} color="var(--muted)" />
-              </button>
-            </div>
-            <div className="modal-body">
-              <div className="field" style={{ marginTop: 0 }}>
-                <label htmlFor="from-num">From</label>
-                <select id="from-num">
-                  <option>+1 (320) 301-8050</option>
-                </select>
-              </div>
-              <div className="field">
-                <label htmlFor="to-num">To</label>
-                <input id="to-num" placeholder="+1 (555) 000-0000" />
-              </div>
-              <div className="field">
-                <div className="field-head">
-                  <label htmlFor="sms-body">Message</label>
-                  <small className="s">
-                    {smsText.length} / 160 · {Math.max(1, Math.ceil(smsText.length / 160))} SMS
-                  </small>
-                </div>
-                <textarea
-                  id="sms-body"
-                  placeholder="Type your SMS message..."
-                  value={smsText}
-                  onChange={(e) => setSmsText(e.target.value)}
-                />
-              </div>
-            </div>
-            <div className="modal-acts">
-              <button type="button" className="btn-outline" onClick={closeModal}>
-                Cancel
-              </button>
-              <button type="button" className="btn-primary" onClick={sendModal} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                Send SMS <Send size={16} />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className="toast" ref={toastRef}>
-        SMS sent
-      </div>
+      {smsRecipient && <SmsComposer senderNumber={senderNumber} recipient={smsRecipient.phone} initialBody={smsRecipient.body} onClose={() => setSmsRecipient(null)} onSave={(message) => {
+        addPreviewMessage(message);
+        setNotice({ text: 'SMS added to the preview inbox.' });
+      }} />}
+      <div className={notice ? 'sms-preview-notice' : 'sr-only'} role="status">{notice?.text}</div>
     </div>
   );
 }
-
-export default DashboardLayout;

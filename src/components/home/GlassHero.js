@@ -1,52 +1,66 @@
-import { ArrowDown, ArrowUpRight, CheckCheck, Contact, LayoutTemplate, Megaphone, MessageSquare, Search, Zap } from 'lucide-react';
+import { ArrowUpRight, CircleCheck, Coins, Inbox, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import ThemePreview from './ThemePreview';
+import { reveal, useHomeMotion } from './homeMotion';
 
-const workspaceItems = [
-  { label: 'Shared inbox', icon: MessageSquare },
-  { label: 'Campaigns', icon: Megaphone },
-  { label: 'Templates', icon: LayoutTemplate },
-  { label: 'Contacts', icon: Contact },
+const heroLinks = [
+  { label: 'Shared inbox', detail: 'Reply as a team', icon: Inbox, tone: 'lime', to: '/#shared-inbox' },
+  { label: 'Bulk campaigns', detail: 'Reach your audience', icon: Send, tone: 'violet', to: '/#bulk-sms' },
+  { label: 'Simple pricing', detail: 'Pay with credits', icon: Coins, tone: 'amber', to: '/#pricing' },
 ];
 
-export default function GlassHero() {
+function animateHero(root) {
+  reveal(root, '.home-hero-copy > *', { start: 'top 94%', y: 22, stagger: 0.12 });
+
+  const preview = root.querySelector('.home-preview');
+  reveal(preview, preview, { start: 'top 96%', scale: 0.975, y: 35, duration: 1.05 });
+  reveal(preview, '.home-metric', { start: 'bottom 107%', y: 14 });
+
+  gsap.to('.home-hero-glow', {
+    yPercent: 27,
+    xPercent: 9,
+    ease: 'none',
+    scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.9 },
+  });
+}
+
+export default function GlassHero({ theme }) {
+  const scope = useHomeMotion(animateHero);
+
   return (
-    <section id="home" className="landing-hero grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]" aria-labelledby="home-title">
-      <div className="landing-hero-copy">
-        <p className="landing-eyebrow">SMS for business teams</p>
-        <h1 id="home-title">Send at scale.<br /><span>Reply as a team.</span></h1>
-        <p className="landing-lede mt-6 max-w-lg">Send bulk SMS, keep every conversation in one shared inbox, and see what gets delivered.</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/signup" className="landing-button btn-primary">Create account <ArrowUpRight size={18} /></Link>
-          <Link to="/#features" className="landing-button btn-outline">Explore features <ArrowDown size={16} /></Link>
+    <section id="home" className="home-hero home-panel" aria-labelledby="home-title" ref={scope}>
+      <div className="home-hero-glow" aria-hidden="true" />
+      <div className="home-hero-copy">
+        <h1 id="home-title">Customer messaging.<br /><span>Built for your whole team.</span></h1>
+        <div className="home-hero-links">
+          {heroLinks.map(({ label, detail, icon: Icon, tone, to }) => (
+            <Link className="home-hero-link home-cell" to={to} key={label}>
+              <Icon size={17} className="home-tone" data-tone={tone} aria-hidden="true" />
+              <strong>{label}</strong>
+              <span>{detail}</span>
+            </Link>
+          ))}
         </div>
       </div>
 
-      <div className="landing-preview relative mx-auto w-full max-w-md lg:justify-self-end">
-        <div className="preview-light" aria-hidden="true" />
-        <div className="glass-surface landing-workspace relative rounded-[2rem] p-5 sm:p-6">
-          <div className="mb-5 flex items-center gap-3">
-            <span className="brand-mark !h-11 !w-11"><Zap size={20} fill="currentColor" /></span>
-            <div>
-              <strong className="block text-xl leading-tight">BitChat</strong>
-              <p className="landing-muted text-sm">SMS workspace preview</p>
-            </div>
+      <div className="home-preview home-cell">
+        <ThemePreview theme={theme} position={1} priority alt="BitChat dashboard showing message delivery, credits, and recent conversations" />
+        <div className="home-metrics" aria-label="Example workspace activity">
+          <div className="home-metric">
+            <div className="home-metric-top"><span>Delivery rate</span><span className="home-status" data-tone="lime"><CircleCheck size={12} aria-hidden="true" /> Healthy</span></div>
+            <strong>99.4%</strong>
+            <small>24,850 messages delivered in 30 days</small>
           </div>
-          <div className="preview-search flex items-center gap-3 rounded-full px-3 py-2 text-sm" aria-hidden="true">
-            <Search size={16} /> Search workspace
+          <div className="home-metric">
+            <div className="home-metric-top"><span>Sender number</span><span className="home-status" data-tone="amber">Verified</span></div>
+            <strong>+1 (320) 301-8050</strong>
+            <small>1,250 SMS credits available</small>
           </div>
-          <ul className="mt-4 list-none space-y-1 p-0" aria-label="Workspace preview features">
-            {workspaceItems.map(({ label, icon: Icon }, index) => (
-              <li key={label} className={`glass-nav-link ${index === 0 ? 'on' : ''}`}>
-                <Icon size={18} aria-hidden="true" /> {label}
-                {index === 0 && <span className="preview-count ml-auto">3</span>}
-              </li>
-            ))}
-          </ul>
-          <div className="preview-reply mt-4 rounded-2xl p-3">
-            <p className="landing-muted flex items-center justify-between gap-3 text-xs">
-              Sample conversation <CheckCheck size={16} className="glass-accent" />
-            </p>
-            <p className="mt-1 text-sm">Thanks! Tuesday at 2 works for me.</p>
+          <div className="home-metric">
+            <div className="home-metric-top"><span>Shared inbox</span><span className="home-tone" data-tone="lime">10:18 AM</span></div>
+            <strong>New reply from John</strong>
+            <Link to="/dashboard/messages">Open messages <ArrowUpRight size={13} aria-hidden="true" /></Link>
           </div>
         </div>
       </div>

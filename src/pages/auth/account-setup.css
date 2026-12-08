@@ -1,0 +1,137 @@
+.glass-theme .reference-auth {
+  padding-block: clamp(30px, 5vw, 64px);
+}
+
+.glass-theme .reference-card {
+  max-width: 896px;
+  padding: clamp(24px, 4.5vw, 40px);
+  border-radius: 24px;
+  background: var(--bg);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 24%);
+}
+
+.glass-theme .reference-card h1 {
+  font-size: clamp(1.65rem, 3.2vw, 2rem);
+  font-weight: 700;
+}
+
+.reference-card > header { margin-bottom: 24px; }
+.reference-card .sub { margin-top: 6px; }
+.reference-card .field-row2 { gap: 16px; }
+.reference-card .signup-fields .field { margin-top: 0; }
+.reference-card .field label { display: block; margin-bottom: 4px; }
+.reference-card .field input[aria-invalid='true'] { border-color: #e78787; }
+
+.glass-theme .reference-card .input-wrap input,
+.glass-theme .reference-card .setup-filter select {
+  min-height: 42px;
+  padding-block: 9px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.reference-card :is(.input-icon, .password-visibility) { right: 13px; }
+.reference-card .password-match { color: var(--accent-text); }
+.password-visibility {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  padding: 4px;
+  transform: translateY(-50%);
+  place-items: center;
+  color: var(--muted);
+}
+
+.reference-error { margin-top: 5px; color: #e78787; font-size: .875rem; }
+.reference-card .check-line { margin: 18px 0 0; }
+.reference-card .check-line input { flex: none; }
+.reference-card .link-blue,
+.reference-card .auth-foot a { color: var(--accent-text); }
+
+.glass-theme .reference-card .btn-primary {
+  min-height: 44px;
+  border-radius: 10px;
+  box-shadow: 0 7px 19px rgb(184 238 32 / 28%);
+}
+
+.glass-theme .reference-card .btn-primary:disabled { opacity: .48; box-shadow: none; cursor: default; }
+.reference-card .signup-submit { display: flex; width: min(100%, 474px); margin: 32px auto 0; }
+.reference-card .divider-or { margin: 22px 0; }
+.glass-theme .reference-card .btn-google {
+  width: min(100%, 620px);
+  min-height: 42px;
+  margin-inline: auto;
+  padding: 8px 14px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 10px;
+  background: var(--white);
+}
+.reference-card .btn-google:hover { background: var(--glass-hover); }
+.google-letter {
+  background: conic-gradient(#4285f4 0 95deg, #34a853 95deg 170deg, #fbbc05 170deg 244deg, #ea4335 244deg 310deg, #4285f4 310deg);
+  background-clip: text;
+  color: transparent;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.reference-card .signup-login { padding-top: 22px; margin-top: 26px; border-top: 1px solid var(--line); }
+
+.glass-theme .login-card { max-width: 840px; }
+.login-card .login-password-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.login-card .login-password-head button { padding: 0; font-size: .85rem; }
+.glass-theme .login-card .btn-google { width: min(100%, 410px); }
+.glass-theme .setup-card { max-width: 880px; }
+.glass-theme .setup-card .num-list .num-pick small { font-size: .8rem; }
+
+.setup-number-field { min-width: 0; padding: 0; border: 0; }
+.setup-number-field legend { padding: 0; color: var(--ink); font-size: 14px; font-weight: 600; }
+.reference-card .setup-filter { gap: 16px; }
+.reference-card .setup-filter select { min-width: 0; padding-inline: 12px; }
+.reference-card .setup-search .input-icon { left: 13px; right: auto; }
+.glass-theme .reference-card .setup-search input { padding-inline: 39px 12px; }
+.glass-theme .reference-card .num-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-height: none;
+  padding: 15px;
+  border-radius: 15px;
+  background: var(--white);
+}
+.glass-theme .reference-card .num-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: auto;
+  min-width: 148px;
+  padding: 12px 13px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--glass-fill);
+  cursor: pointer;
+}
+.glass-theme .reference-card .num-pick.on { background: var(--glass-hover); border-color: var(--accent-text); }
+.reference-card .num-pick:focus-within { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.reference-card .number-title { display: flex; align-items: center; gap: 7px; }
+.reference-card .radio-dot,
+.reference-card .num-pick.on .radio-dot {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  background: var(--muted);
+}
+.reference-card .num-pick.on .radio-dot { background: var(--lime); box-shadow: none; }
+.glass-theme .reference-card .badge-green { background: var(--lime); color: #242b10; padding: 1px 8px; border-radius: 999px; }
+.popular-number::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #ffab27; vertical-align: 2px; }
+.reference-card .setup-hint { display: block; margin-top: 10px; }
+.reference-card .setup-actions { gap: 16px; flex-wrap: wrap; padding-top: 24px; margin-top: 24px; }
+
+@media (max-width: 640px) {
+  .reference-card .signup-fields,
+  .reference-card .setup-filter { gap: 12px; }
+  .glass-theme .reference-card .num-pick { flex-basis: 100%; }
+}
