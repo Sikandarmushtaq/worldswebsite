@@ -3,7 +3,7 @@ const healthPath = (process.env.REACT_APP_RELAYDESK_HEALTH_PATH || '').trim();
 
 export const apiOrigin = configuredOrigin.replace(/\/+$/, '');
 export const apiPrefix = (process.env.REACT_APP_RELAYDESK_API_PREFIX || '').trim().replace(/\/+$/, '');
-export const apiConfigured = Boolean(configuredOrigin && apiPrefix && healthPath);
+export const apiConfigured = Boolean(apiOrigin && apiPrefix && healthPath);
 export const apiPaths = {
   health: healthPath,
   docs: `${apiPrefix}/docs`,

@@ -2,8 +2,7 @@ import { useCallback } from "react";
 import { Link } from "react-router-dom";
 import { Activity, Building2, Cable, Phone, Plus } from "lucide-react";
 import { useAdmin } from "./AdminContext";
-import { relayRequest } from "../../api/client";
-import { apiPaths } from "../../api/config";
+import { apiConfigured, apiPaths, apiUrl } from "../../api/config";
 import {
   DataTable,
   Heading,
@@ -28,12 +27,6 @@ export default function AdminOverview() {
           api.organizations({ status: "inactive", page: 1, pageSize: 1 }),
         ]),
       [api],
-    ),
-  );
-  const health = useResource(
-    useCallback(
-      () => relayRequest(apiPaths.health),
-      [],
     ),
   );
   const shortcuts = [
@@ -123,17 +116,15 @@ export default function AdminOverview() {
       <section className="workspace-panel admin-panel">
         <div className="workspace-heading">
           <h2>
-            <Activity size={17} /> API Health
+            <Activity size={17} /> API Connection
           </h2>
-          <button className="btn-outline" type="button" onClick={health.reload}>
-            Refresh
-          </button>
-        </div>
-        <Resource resource={health}>
-          {(data) => (
-            <Status value={data?.status || data?.state || "Available"} />
+          {apiConfigured && (
+            <a className="btn-outline" href={apiUrl(apiPaths.health)} target="_blank" rel="noreferrer">
+              View Service Health
+            </a>
           )}
-        </Resource>
+        </div>
+        <Status value={organizations.loading ? "Checking" : organizations.error ? "Connection Unconfirmed" : "Connected"} />
       </section>
     </section>
   );

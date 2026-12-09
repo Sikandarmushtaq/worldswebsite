@@ -2,7 +2,7 @@
 
 Run `npm ci` and `npm start` from this directory. The frontend listens on the `PORT` in `.env`.
 
-The browser uses same-origin API paths with `REACT_APP_RELAYDESK_API_ORIGIN=/`. Both the local development proxy and Vercel forward the configured API prefix and health path to `RELAYDESK_API_TARGET` from the same `.env` file. Set the target to the RelayDesk server origin without the API prefix. On Vercel, deploy this directory as the project root so it loads `vercel.mjs`. The Vercel configuration also serves the React entry point for direct visits to dashboard routes.
+Local and deployed builds send requests directly to the RelayDesk server at `REACT_APP_RELAYDESK_API_ORIGIN` in `.env`. Set it to the server origin and set the API prefix in `REACT_APP_RELAYDESK_API_PREFIX`. RelayDesk must allow the frontend's origin in its CORS policy.
 
 Values prefixed with `REACT_APP_` are included in the browser build. Keep provider secrets and backend feature flags on the server.
 
