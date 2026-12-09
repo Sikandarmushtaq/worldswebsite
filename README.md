@@ -1,8 +1,10 @@
 ﻿# BitChat RelayDesk frontend
 
-Run `npm ci` and `npm start` from this directory. The frontend listens on the `PORT` in `.env`. For local development, start the RelayDesk server separately. The development proxy forwards the configured API prefix and health path to `RELAYDESK_DEV_PROXY_TARGET`.
+Run `npm ci` and `npm start` from this directory. The frontend listens on the `PORT` in `.env`.
 
-Configure all deployment addresses in `.env`. Set `REACT_APP_RELAYDESK_API_ORIGIN` to `/` for a same-origin API or to the API origin for a deployment with CORS. For a production same-origin deployment, forward the API prefix and health path to RelayDesk and serve the React entry point for application routes. Values prefixed with `REACT_APP_` are included in the browser build. Keep provider secrets and backend feature flags on the server.
+The browser uses same-origin API paths with `REACT_APP_RELAYDESK_API_ORIGIN=/`. Both the local development proxy and Vercel forward the configured API prefix and health path to `RELAYDESK_API_TARGET` from the same `.env` file. Set the target to the RelayDesk server origin without the API prefix. On Vercel, deploy this directory as the project root so it loads `vercel.mjs`. The Vercel configuration also serves the React entry point for direct visits to dashboard routes.
+
+Values prefixed with `REACT_APP_` are included in the browser build. Keep provider secrets and backend feature flags on the server.
 
 ## Sign-in and recovery
 
