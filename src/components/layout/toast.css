@@ -1,0 +1,6 @@
+.app-toasts { position: fixed; z-index: 1200; right: 16px; bottom: 16px; display: grid; width: min(390px, calc(100% - 32px)); gap: 8px; pointer-events: none; }
+.app-toast { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 9px; padding: 11px 13px; border: 1px solid var(--glass-edge); border-radius: 12px; background: var(--bg); color: var(--ink); box-shadow: 0 8px 28px #0004; font-size: .875rem; overflow-wrap: anywhere; pointer-events: auto; }
+.app-toast > svg { margin-top: 2px; color: var(--accent-text); }
+.app-toast[data-toast-type='error'] > svg { color: #e47769; }
+.app-toast button { display: grid; min-width: 24px; min-height: 24px; place-items: center; border-radius: 5px; color: var(--muted); }
+.app-toast button:hover { background: var(--glass-hover); }

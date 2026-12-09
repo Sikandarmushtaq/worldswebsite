@@ -1,0 +1,31 @@
+.glass-theme .recovery-card { width: min(100%, 470px); padding: clamp(22px, 4vw, 32px); border-radius: 23px; }
+.recovery-progress-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: .8rem; }
+.recovery-progress-label strong { color: var(--accent-text); }
+.recovery-progress { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 6px 0 22px; }
+.recovery-progress span { height: 4px; border-radius: 999px; background: var(--line); }
+.recovery-progress span[data-done='true'] { background: var(--lime); }
+.recovery-icon { display: grid; width: 42px; height: 42px; margin-bottom: 12px; place-items: center; border-radius: 13px; background: var(--blue-light); color: var(--accent-text); }
+.glass-theme .recovery-card h1 { font-size: clamp(1.42rem, 3vw, 1.78rem); }
+.recovery-card > header { margin-bottom: 19px; }
+.recovery-card > header .sub { margin-top: 7px; }
+.glass-theme .recovery-card .recovery-submit { display: flex; width: 100%; margin-top: 17px; box-shadow: none; }
+.recovery-note, .recovery-strength { display: flex; align-items: center; gap: 8px; padding: 11px 12px; margin-top: 14px; border: 1px solid var(--glass-edge); border-radius: 10px; background: var(--s2); color: var(--muted); font-size: .8125rem; }
+.recovery-note svg { flex: none; }
+.recovery-resend { flex-wrap: wrap; justify-content: space-between; }
+.recovery-resend button:disabled { opacity: .55; cursor: default; }
+.recovery-strength { flex-direction: column; align-items: stretch; }
+.recovery-strength > div { display: flex; justify-content: space-between; gap: 8px; color: var(--ink); }
+.recovery-strength ul { display: grid; gap: 4px; padding: 0; list-style: none; }
+.recovery-strength li { display: flex; align-items: center; gap: 7px; }
+.recovery-strength li[data-met='true'] { color: var(--accent-text); }
+.recovery-strength .recovery-strength-meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.recovery-strength-meter span { height: 4px; border-radius: 999px; background: var(--line); }
+.recovery-strength-meter span[data-met='true'] { background: var(--lime); }
+.recovery-result { display: grid; }
+.recovery-result div { display: flex; justify-content: space-between; gap: 12px; }
+.recovery-result dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.recovery-return { width: 100%; justify-content: center; }
+.recovery-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 13px; margin-top: 19px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.recovery-footer a { display: inline-flex; align-items: center; gap: 5px; }
+.recovery-footer a:hover { color: var(--accent-text); }
+.session-screen .workspace-actions { margin-top: 16px; }

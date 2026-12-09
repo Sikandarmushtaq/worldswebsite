@@ -145,6 +145,38 @@
 .support-faq details[open] svg { transform: rotate(180deg); }
 .support-faq details p { max-width: 70ch; padding: 0 24px 14px; color: var(--muted); font-size: .875rem; }
 
+.recipient-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+  min-width: 0;
+}
+.workspace-actions > .recipient-fields { width: min(100%, 28rem); }
+.phone-search { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: 6px; }
+.glass-theme .phone-search > select {
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: .8125rem;
+  text-overflow: ellipsis;
+}
+.glass-theme .phone-search > input[type='search'] { min-width: 0; padding-inline-start: 10px; }
+.glass-theme .inbox-search.phone-search { grid-template-columns: minmax(0, 5.25rem) minmax(0, 1fr); }
+.glass-theme .dashboard-dialog .recipient-fields > .admin-field + .admin-field { margin-top: 0; }
+.glass-theme .dashboard-dialog :is(.admin-field + .recipient-fields, .recipient-fields + .admin-field) { margin-top: 12px; }
+@media (max-width: 900px) {
+  .dash-search.phone-search .kbd { display: none; }
+  .glass-theme .dash-search.phone-search > input { padding-inline-end: 10px; }
+}
+@media (max-width: 460px) {
+  .recipient-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 900px) {
   .glass-theme .dash-shell .dash-side {
     --sidebar-expanded-width: clamp(114px, 39vw, 184px);
