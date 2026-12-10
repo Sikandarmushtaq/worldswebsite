@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router-dom';
 import { useAuth } from './AuthProvider';
-import { changePasswordPath } from './changePasswordPath';
+import { changePasswordPath } from '../../services/auth/changePasswordPath';
 import { SessionScreen } from './RequireAccount';
 
 export default function ChangePasswordRedirect() {

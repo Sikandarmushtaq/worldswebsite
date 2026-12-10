@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { KeyRound, ShieldCheck, UserRoundPlus } from 'lucide-react';
-import { useAuth } from '../../auth/AuthProvider';
-import { getAccount, getSessions } from '../../auth/session';
+import { useAuth } from '../../providers/auth/AuthProvider';
+import { getAccount, getSessions } from '../../services/auth/session';
 import { AccountDetails } from '../admin/AccountPage';
 import { DataTable, Heading, Resource, Status, useResource } from '../admin/adminUi';
 import { isOrganizationOwner } from '../admin/ProvisionPage';
@@ -77,39 +77,3 @@ export function UserProfile() {
   );
 }
 
-const features = {
-  messages: ['Messages', 'Inbox and message delivery become available when the messaging API is enabled.'],
-  'bulk-sms': ['Bulk SMS', 'Campaign creation and delivery require the messaging API.', { bar: 'New Bulk SMS', to: '/dashboard/bulk-sms/new' }],
-  'bulk-sms/new': ['New Bulk SMS', 'Campaign creation and delivery require the messaging API.'],
-  templates: ['Templates', 'Message templates become available when the templates API is enabled.'],
-  contacts: ['Contacts', 'Subscriber records become available when the contacts API is enabled.', { bar: 'Add Contact', to: '/dashboard/contacts/new' }],
-  'contacts/new': ['Add Contact', 'Saving a subscriber requires the contacts API.'],
-  support: ['Support', 'For help with your account or workspace, contact your organization owner.', { title: 'Workspace help' }],
-  more: ['Workspace Tools', 'Manage your profile and active sessions from Account Settings.'],
-};
-
-export function WorkspaceFeaturePage({ feature }) {
-  const [title, detail, extra = {}] = features[feature];
-  return (
-    <section className="workspace-page admin-page">
-      <Heading title={title} description={detail}>
-        <Link className="btn-primary" to="/dashboard/account">
-          Account Settings →
-        </Link>
-      </Heading>
-      <div className="workspace-panel admin-panel feature-empty">
-        <span className="feature-empty-mark" aria-hidden="true" />
-        <h2>{extra.title || 'Workspace access'}</h2>
-        <p className="s">{detail}</p>
-        <Link className="btn-outline" to="/dashboard/account">
-          Account Settings
-        </Link>
-      </div>
-      {extra.bar && (
-        <Link className="feature-action-bar" to={extra.to}>
-          {extra.bar}
-        </Link>
-      )}
-    </section>
-  );
-}

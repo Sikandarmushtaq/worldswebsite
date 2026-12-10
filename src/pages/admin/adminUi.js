@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import WorkflowDialog from "../dashboard/WorkflowDialog";
-import { apiErrorMessage, apiSuccessMessage } from "../../api/client";
+import { apiErrorMessage, apiSuccessMessage } from "../../services/http/client";
 import { Toast, useToast } from "../../components/layout/ToastProvider";
 
 const dateTime = new Intl.DateTimeFormat(undefined, {

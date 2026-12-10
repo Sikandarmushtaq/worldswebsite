@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { useAuth } from '../../auth/AuthProvider';
+import { useAuth } from '../../providers/auth/AuthProvider';
 import AuthMarketingLayout from '../../components/auth/AuthMarketingLayout';
 
 export default function SetupPage() {

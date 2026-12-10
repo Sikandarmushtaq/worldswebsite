@@ -5,7 +5,7 @@ import CountryCodeOptions from '../../components/inputs/CountryCodeOptions';
 import { normalizePhoneSearch } from '../dashboard/recipientNumber';
 import { useAdmin } from './AdminContext';
 import { ActionDialog, DataTable, Field, Heading, Pager, Resource, Status, formatDate, itemsOf, useResource } from './adminUi';
-import { apiSuccessMessage } from '../../api/client';
+import { apiSuccessMessage } from '../../services/http/client';
 
 export default function NumberInventory({ providerId }) {
   const { api } = useAdmin();

@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
-import { apiErrorMessage } from '../api/client';
-import AuthMarketingLayout from '../components/auth/AuthMarketingLayout';
-import { changePasswordPath } from './changePasswordPath';
+import { apiErrorMessage } from '../../services/http/client';
+import AuthMarketingLayout from '../../components/auth/AuthMarketingLayout';
+import { changePasswordPath } from '../../services/auth/changePasswordPath';
 import { accountArea, accountHome, useAuth } from './AuthProvider';
-import { clearSession } from './session';
-import { readTokens, usableAccess } from './tokenStore';
+import { clearSession } from '../../services/auth/session';
+import { readTokens, usableAccess } from '../../services/auth/tokenStore';
 
 export function SessionScreen({ error, retry }) {
   return (

@@ -1,5 +1,5 @@
-import { apiPaths } from '../../api/config';
-import { authenticatedRequest } from '../../auth/session';
+import { apiPaths } from '../http/config';
+import { authenticatedRequest } from '../auth/session';
 
 const base = apiPaths.workspace;
 const conversation = (id) => `${base}/conversations/${encodeURIComponent(id)}`;

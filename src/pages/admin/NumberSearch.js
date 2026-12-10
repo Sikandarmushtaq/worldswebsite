@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { useAdmin } from './AdminContext';
 import { useToast } from '../../components/layout/ToastProvider';
-import { apiErrorMessage, apiSuccessMessage } from '../../api/client';
+import { apiErrorMessage, apiSuccessMessage } from '../../services/http/client';
 import CountryCodeOptions from '../../components/inputs/CountryCodeOptions';
 import { OrderQuoteDialog } from './NumberOrders';
 import { DataTable, ErrorNote, Field, Heading, Resource, Status, formatDate, itemsOf, useResource } from './adminUi';

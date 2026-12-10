@@ -1,5 +1,5 @@
-import { authenticatedRequest } from '../../auth/session';
-import { makeAdminApi } from './adminApi';
+import { authenticatedRequest } from '../../services/auth/session';
+import { makeAdminApi } from '../../services/admin/admin.api';
 
 const api = makeAdminApi(authenticatedRequest);
 

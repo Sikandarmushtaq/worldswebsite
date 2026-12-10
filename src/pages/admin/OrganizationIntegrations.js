@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { RefreshCw } from "lucide-react";
 import { useAdmin } from "./AdminContext";
-import { apiErrorMessage, apiSuccessMessage } from "../../api/client";
+import { apiErrorMessage, apiSuccessMessage } from "../../services/http/client";
 import { Toast } from "../../components/layout/ToastProvider";
 import {
   ActionDialog,
@@ -13,6 +13,12 @@ import {
   itemsOf,
   useResource,
 } from "./adminUi";
+import {
+  hasUsableTenDlcCampaign,
+  tenDlcMappingSource,
+  tenDlcSourceLabel,
+  useProvisioningFeature,
+} from "./provisioning";
 
 function SyncOptions({ label, run, reload }) {
   const [busy, setBusy] = useState(false);
@@ -182,6 +188,8 @@ function BoundResources({
   setup,
 }) {
   const { api } = useAdmin();
+  const unifiedProbe = useProvisioningFeature();
+  const unifiedAvailable = unifiedProbe.enabled;
   const [dialog, setDialog] = useState(null);
   const profile = useResource(
     useCallback(() => api.profileMapping(id), [api, id]),
@@ -201,11 +209,16 @@ function BoundResources({
   const configured =
     String(compliance.data?.complianceStatus ?? "").toUpperCase() ===
     "CONFIGURED";
+  const tenDlcReady =
+    hasUsableTenDlcCampaign(compliance.data) || configured || Boolean(mappedCampaign);
+  const platformTenDlc = tenDlcMappingSource(compliance.data) === "platform";
+  const profileOptionalForUnified = unifiedAvailable && platformTenDlc && tenDlcReady;
+  const profileOk =
+    currentProfile && currentProfile.enabled !== false;
   const canContinue = Boolean(
     binding.bindingStatus === "bound" &&
-    currentProfile &&
-    currentProfile.enabled !== false &&
-    (compliance.data?.complianceStatus ? configured : mappedCampaign),
+    tenDlcReady &&
+    (profileOptionalForUnified || profileOk),
   );
 
   if (setup && setup.step !== "telnyx" && canContinue)
@@ -214,10 +227,25 @@ function BoundResources({
   return (
     <>
       {setup?.telnyxSteps}
+      {unifiedAvailable && (
+        <section className="workspace-panel admin-panel">
+          <h2>Unified provisioning</h2>
+          <p className="page-sub">
+            To buy a number, use <strong>Add number</strong> in the sidebar. The server maps the
+            messaging profile during purchase — you do not need to save this popup first.
+            Manual profile mapping below is for recovery only (stale data, blocked requests).
+          </p>
+        </section>
+      )}
       <div className="admin-two-col">
         {bindingPanel}
         <section className="workspace-panel admin-panel">
           <h2>Messaging Profile</h2>
+          {profileOptionalForUnified && !profileOk && (
+            <p className="page-sub">
+              Optional while platform 10DLC is active. Unified purchase will map a profile in the background.
+            </p>
+          )}
           <Resource resource={profile}>
             {(data) => {
               const current =
@@ -264,7 +292,7 @@ function BoundResources({
                     className="btn-outline"
                     onClick={() => setDialog("profile")}
                   >
-                    Map Messaging Profile
+                    {unifiedAvailable ? "Recovery: map profile manually" : "Map Messaging Profile"}
                   </button>
                 </>
               );
@@ -284,6 +312,10 @@ function BoundResources({
                         value={data?.complianceStatus || "UNCONFIGURED"}
                       />
                     </dd>
+                  </div>
+                  <div>
+                    <dt>Campaign source</dt>
+                    <dd>{tenDlcSourceLabel(data)}</dd>
                   </div>
                   <div>
                     <dt>Brand</dt>

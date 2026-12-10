@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { ArrowRight, Eye, EyeOff, Mail } from 'lucide-react';
-import { apiErrorMessage } from '../../api/client';
-import { changePasswordPath } from '../../auth/changePasswordPath';
-import { accountArea, accountHome, useAuth } from '../../auth/AuthProvider';
+import { apiErrorMessage } from '../../services/http/client';
+import { changePasswordPath } from '../../services/auth/changePasswordPath';
+import { accountArea, accountHome, useAuth } from '../../providers/auth/AuthProvider';
 import AuthMarketingLayout from '../../components/auth/AuthMarketingLayout';
 import { useToast } from '../../components/layout/ToastProvider';
 

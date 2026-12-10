@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { KeyRound, LogOut, Menu, Pin, PinOff, Search, Settings, X } from 'lucide-react';
-import { apiSuccessMessage } from '../../api/client';
-import { useAuth } from '../../auth/AuthProvider';
-import { signOut } from '../../auth/session';
+import { apiSuccessMessage } from '../../services/http/client';
+import { useAuth } from '../../providers/auth/AuthProvider';
+import { signOut } from '../../services/auth/session';
 import { ActionDialog } from '../../pages/admin/adminUi';
 
 function readSidebarPin(storageKey) {

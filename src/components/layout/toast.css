@@ -21,6 +21,36 @@ body.app .app-toasts {
 }
 .app-toast { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 9px; padding: 11px 13px; border: 1px solid var(--glass-edge); border-radius: 12px; background: var(--bg); color: var(--ink); box-shadow: 0 8px 28px #0004; font-size: .875rem; overflow-wrap: anywhere; pointer-events: auto; }
 .app-toast > svg { margin-top: 2px; color: var(--accent-text); }
-.app-toast[data-toast-type='error'] > svg { color: #e47769; }
+
+/* Success = dashboard tab green (explicit, so it is correct everywhere, admin + user) */
+.app-toast[data-toast-type='success'] {
+  border-color: #6b7452;
+  background: #e5edca;
+  color: #33450b;
+}
+.app-toast[data-toast-type='success'] > svg { color: #42550a; }
+
+/* Error = red */
+.app-toast[data-toast-type='error'] {
+  border-color: #9d3325;
+  background: #f6dcd7;
+  color: #7a2518;
+}
+.app-toast[data-toast-type='error'] > svg { color: #b3261e; }
+
+/* Dark theme variants */
+.glass-theme[data-theme='dark'] .app-toast[data-toast-type='success'] {
+  border-color: #3e4c17;
+  background: #3e4c17;
+  color: #e2f6aa;
+}
+.glass-theme[data-theme='dark'] .app-toast[data-toast-type='success'] > svg { color: #cde88f; }
+.glass-theme[data-theme='dark'] .app-toast[data-toast-type='error'] {
+  border-color: #ffada6;
+  background: #4a1f1a;
+  color: #ffd8d2;
+}
+.glass-theme[data-theme='dark'] .app-toast[data-toast-type='error'] > svg { color: #ffada6; }
+
 .app-toast button { display: grid; min-width: 24px; min-height: 24px; place-items: center; border-radius: 5px; color: var(--muted); }
 .app-toast button:hover { background: var(--glass-hover); }

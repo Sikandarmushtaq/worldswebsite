@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, KeyRound } from 'lucide-react';
-import { apiErrorMessage } from '../../api/client';
-import { useAuth } from '../../auth/AuthProvider';
-import { signOut } from '../../auth/session';
+import { apiErrorMessage } from '../../services/http/client';
+import { useAuth } from '../../providers/auth/AuthProvider';
+import { signOut } from '../../services/auth/session';
 import { useToast } from '../../components/layout/ToastProvider';
 import { Heading } from '../admin/adminUi';
 import {

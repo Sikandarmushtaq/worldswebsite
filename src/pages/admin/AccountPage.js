@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { KeyRound, LogOut, RefreshCw } from 'lucide-react';
-import { apiSuccessMessage } from '../../api/client';
-import { getAccount, getSessions, refreshSession, revokeSession, signOut } from '../../auth/session';
+import { apiSuccessMessage } from '../../services/http/client';
+import { getAccount, getSessions, refreshSession, revokeSession, signOut } from '../../services/auth/session';
 import { ActionDialog, DataTable, Heading, Resource, Status, formatDate, useResource } from './adminUi';
 
 export function AccountDetails({ user }) {

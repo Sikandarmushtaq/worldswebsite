@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { useAuth } from '../../auth/AuthProvider';
-import { apiErrorMessage, apiSuccessMessage } from '../../api/client';
+import { useAuth } from '../../providers/auth/AuthProvider';
+import { apiErrorMessage, apiSuccessMessage } from '../../services/http/client';
 import { useToast } from '../../components/layout/ToastProvider';
 import { ActionDialog, DataTable, Field, Heading, Pager, Resource, Status, formatDate, itemsOf, labelStatus, useResource } from '../admin/adminUi';
 import { isOrganizationOwner } from '../admin/ProvisionPage';
-import { messagingApi, smsUseCases } from './messagingApi';
+import { messagingApi, smsUseCases } from '../../services/dashboard/messaging.api';
 import { normalizeRecipient } from './recipientNumber';
 import RecipientField from './RecipientField';
 
@@ -72,7 +72,7 @@ function ConsentManager() {
       <Resource resource={consents} errorMessage="Could not load consent records.">{(data) => <>
         <DataTable label="SMS consent records" columns={['Recipient', 'Purpose', 'Scope', 'Status', 'Source', 'Updated']} rows={itemsOf(data?.consents ?? data)}>
           {(item) => <tr key={item.id}><th scope="row">{item.recipient}</th><td>{labelStatus(item.purpose)}</td><td>{item.scope}</td>
-            <td><Status value={item.status} /></td><td>{item.source}</td><td>{formatDate(item.updatedAt ?? item.createdAt)}</td></tr>}
+            <td><Status value={item.status} /></td><td>{item.source}</td><td>{formatDate(item.grantedAt ?? item.updatedAt ?? item.createdAt)}</td></tr>}
         </DataTable>
         <Pager data={data} page={page} setPage={setPage} />
       </>}</Resource>

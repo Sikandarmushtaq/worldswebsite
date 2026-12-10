@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { Link } from "react-router-dom";
 import { Activity, Building2, Cable, Phone } from "lucide-react";
 import { useAdmin } from "./AdminContext";
-import { apiConfigured, apiPaths, apiUrl } from "../../api/config";
+import { apiConfigured, apiPaths, apiUrl } from "../../services/http/config";
 import {
   DataTable,
   Heading,
@@ -58,6 +58,9 @@ export default function AdminOverview() {
       >
         <Link to="/admin/provision" className="btn-primary">
           New Organization →
+        </Link>
+        <Link to="/admin/provision/add-number" className="btn-outline">
+          Add Phone Number
         </Link>
         <Link to="/admin/organizations" className="btn-outline">
           Manage Organizations

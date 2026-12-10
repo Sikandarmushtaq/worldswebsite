@@ -37,6 +37,17 @@
 .admin-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 12px; }
 .admin-details > div { min-width: 0; overflow-wrap: anywhere; }
 .admin-details dt { color: var(--muted); font-size: .8125rem; }
+.provisioning-tick-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.provisioning-tick { display: flex; align-items: center; gap: 10px; font-size: .875rem; }
+.provisioning-tick[data-state='done'] svg { color: var(--workspace-soft-ink); }
+.provisioning-tick[data-state='done'] { color: var(--ink); }
+.provisioning-tick[data-state='pending'] svg, .provisioning-tick[data-state='idle'] svg { color: var(--muted); }
+.provisioning-tick[data-state='fail'] svg { color: var(--workspace-stop, var(--admin-negative)); }
+.provisioning-done-banner { font-weight: 600; }
+.precheck-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: .875rem; }
+.precheck-list li { display: flex; align-items: flex-start; gap: 8px; }
+.precheck-list [data-ok='true'] svg { color: var(--workspace-soft-ink); flex: none; }
+.precheck-list [data-ok='false'] svg { color: var(--workspace-stop, var(--admin-negative)); flex: none; }
 .admin-details dd { margin-top: 2px; font-size: .875rem; }
 .admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .admin-search-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }

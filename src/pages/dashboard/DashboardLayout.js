@@ -1,16 +1,12 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  CircleHelp,
-  Files,
   LayoutDashboard,
   MessageSquare,
-  Send,
   Settings,
   ShieldCheck,
   UserRoundPlus,
-  Users,
 } from 'lucide-react';
-import { useAuth } from '../../auth/AuthProvider';
+import { useAuth } from '../../providers/auth/AuthProvider';
 import CountryCodeOptions from '../../components/inputs/CountryCodeOptions';
 import WorkspaceFrame from '../../components/layout/WorkspaceFrame';
 import { isOrganizationOwner } from '../admin/ProvisionPage';
@@ -21,13 +17,9 @@ import '../../styles/dashboard-reference-late.css';
 const navMain = [
   { to: '/dashboard', end: true, label: 'Dashboard', icon: LayoutDashboard },
   { to: '/dashboard/messages', label: 'Messages', icon: MessageSquare },
-  { to: '/dashboard/bulk-sms', label: 'Bulk SMS', icon: Send },
-  { to: '/dashboard/templates', label: 'Templates', icon: Files },
-  { to: '/dashboard/contacts', label: 'Contacts', icon: Users },
 ];
 
 const navBottom = [
-  { to: '/dashboard/support', label: 'Support', icon: CircleHelp },
   { to: '/dashboard/settings/profile', label: 'Settings', icon: Settings },
 ];
 

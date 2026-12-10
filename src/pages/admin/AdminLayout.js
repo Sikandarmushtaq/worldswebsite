@@ -11,8 +11,8 @@ import {
   Settings,
   ShoppingCart,
 } from 'lucide-react';
-import { useAuth } from '../../auth/AuthProvider';
-import { readTokens } from '../../auth/tokenStore';
+import { useAuth } from '../../providers/auth/AuthProvider';
+import { readTokens } from '../../services/auth/tokenStore';
 import { useToast } from '../../components/layout/ToastProvider';
 import WorkspaceFrame from '../../components/layout/WorkspaceFrame';
 import '../dashboard/workspace.css';
@@ -22,7 +22,8 @@ import '../../styles/dashboard-reference-late.css';
 const navMain = [
   { to: '/admin', end: true, label: 'Overview', icon: LayoutDashboard },
   { to: '/admin/organizations', label: 'Organizations', icon: Building2 },
-  { to: '/admin/provision', label: 'User Provisioning', icon: ListPlus },
+  { to: '/admin/provision', end: true, label: 'New organization', icon: ListPlus },
+  { to: '/admin/provision/add-number', label: 'Add Phone Number', icon: Phone },
   { to: '/admin/providers', label: 'Provider Accounts', icon: Cable },
   { to: '/admin/phone-numbers', label: 'Number Inventory', icon: Phone },
   { to: '/admin/number-search', label: 'Number Search', icon: ScanSearch },

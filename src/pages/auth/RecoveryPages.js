@@ -1,9 +1,9 @@
 import { useLayoutEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Info, Mail } from 'lucide-react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { apiErrorMessage } from '../../api/client';
-import { clearSession, requestReset, resetPassword } from '../../auth/session';
-import { validatePassword } from '../../auth/passwordRules';
+import { apiErrorMessage } from '../../services/http/client';
+import { clearSession, requestReset, resetPassword } from '../../services/auth/session';
+import { validatePassword } from '../../services/auth/passwordRules';
 import AuthMarketingLayout from '../../components/auth/AuthMarketingLayout';
 import { useToast } from '../../components/layout/ToastProvider';
 import { PasswordField, PasswordStrength } from './changePasswordForm';

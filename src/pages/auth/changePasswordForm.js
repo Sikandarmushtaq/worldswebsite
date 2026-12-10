@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CircleCheck, Eye, EyeOff } from 'lucide-react';
-import { updatePassword } from '../../auth/session';
-import { validatePassword } from '../../auth/passwordRules';
+import { updatePassword } from '../../services/auth/session';
+import { validatePassword } from '../../services/auth/passwordRules';
 
 export function PasswordField({ id, label, value, update, current = false }) {
   const [visible, setVisible] = useState(false);

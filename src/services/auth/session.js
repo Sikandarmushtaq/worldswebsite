@@ -1,5 +1,5 @@
-import { apiPaths } from '../api/config';
-import { ApiError, relayRequest } from '../api/client';
+import { apiPaths } from '../http/config';
+import { ApiError, relayRequest } from '../http/client';
 import { readTokens, removeTokens, sameCredentials, saveTokens, tokenStorageKey, usableAccess } from './tokenStore';
 
 export const sessionEvent = 'relaydesk:session';

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { changePasswordPath } from './changePasswordPath';
-import { getAccount, sessionEvent, signIn } from './session';
-import { accessExpiry, parseTokens, readTokens, tokenStorageKey } from './tokenStore';
+import { changePasswordPath } from '../../services/auth/changePasswordPath';
+import { getAccount, sessionEvent, signIn } from '../../services/auth/session';
+import { accessExpiry, parseTokens, readTokens, tokenStorageKey } from '../../services/auth/tokenStore';
 
 const AuthContext = createContext(null);
 const signedOut = { phase: 'signed-out', account: null, error: null };

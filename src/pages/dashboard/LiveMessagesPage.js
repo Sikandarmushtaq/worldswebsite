@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCheck, ChevronLeft, SquarePen } from 'lucide-react';
-import { apiErrorMessage, apiSuccessMessage } from '../../api/client';
+import { apiErrorMessage, apiSuccessMessage } from '../../services/http/client';
 import { useToast } from '../../components/layout/ToastProvider';
 import CountryCodeOptions from '../../components/inputs/CountryCodeOptions';
 import { ActionDialog, ErrorNote, Field, Pager, Resource, Status, formatDate, itemsOf, labelStatus, useResource } from '../admin/adminUi';
-import { messagingApi, smsUseCases } from './messagingApi';
+import { messagingApi, smsUseCases } from '../../services/dashboard/messaging.api';
 import { normalizePhoneSearch, normalizeRecipient, phoneSearchCountry } from './recipientNumber';
 import RecipientField from './RecipientField';
 import './messages.css';
@@ -14,7 +14,7 @@ import '../../styles/dashboard-reference-late.css';
 const numberId = (number) => number?.managedPhoneNumberId ?? number?.id;
 const messageId = (message) => String(message.messageId ?? message.id);
 const conversationId = (thread) => String(thread.conversationId ?? thread.id);
-const recipient = (thread) => thread.recipient ?? thread.remotePhoneNumber ?? thread.contactPhoneNumber ?? thread.contactNumber ?? thread.phoneNumber;
+const recipient = (thread) => thread.participantPhoneNumber ?? thread.recipient ?? thread.remotePhoneNumber ?? thread.contactPhoneNumber ?? thread.contactNumber ?? thread.phoneNumber;
 const rowsOf = (data) => itemsOf(data?.messages ?? data);
 
 function UseCaseField() {
@@ -200,7 +200,7 @@ export default function LiveMessagesPage() {
         {!itemsOf(data).length && <p className="inbox-empty">No conversations found.</p>}
         {itemsOf(data).map((item) => <button key={conversationId(item)} type="button" className={`conv-item${conversationId(item) === id ? ' on' : ''}`} onClick={() => selectConversation(conversationId(item))}>
           <span className="conv-meta"><span className="conv-top"><strong>{item.contactName ?? recipient(item) ?? `Conversation ${conversationId(item)}`}</strong></span>
-            <small className="conv-excerpt">{item.lastMessageText ?? item.lastMessage?.text ?? item.preview ?? ''}</small></span>
+            <small className="conv-excerpt">{item.lastMessagePreview ?? item.lastMessageText ?? item.lastMessage?.text ?? item.preview ?? ''}</small></span>
           {(item.unreadCount > 0 || item.unread === true) && <span className="conv-unread" aria-label="Unread" />}
         </button>)}
         <Pager data={data} page={page} setPage={setPage} />

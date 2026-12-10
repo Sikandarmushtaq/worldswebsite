@@ -1,5 +1,5 @@
-import { ApiError, relayRequest } from "../../api/client";
-import { apiPaths, apiPrefix } from "../../api/config";
+import { ApiError, relayRequest } from "../http/client";
+import { apiPaths, apiPrefix } from "../http/config";
 
 const idPart = (id) => encodeURIComponent(id);
 const org = (id) => `${apiPaths.organizations}/${idPart(id)}`;
@@ -11,6 +11,28 @@ export function makeAdminApi(request) {
   let specification;
   const get = (path, query) => request(path, { query });
   const write = (method, path, body) => request(path, { method, body, keepMessage: true });
+
+  async function provisioningPost(path, body, idempotencyKey) {
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      try {
+        return await request(path, {
+          method: "POST",
+          body,
+          idempotencyKey,
+          keepMessage: true,
+        });
+      } catch (error) {
+        if (error.code === "PROVISIONING_IN_PROGRESS" && attempt < 5) {
+          await new Promise((resolve) => {
+            setTimeout(resolve, 1500);
+          });
+          continue;
+        }
+        throw error;
+      }
+    }
+    throw new ApiError("Provisioning is still in progress. Try again shortly.", "PROVISIONING_IN_PROGRESS");
+  }
 
   async function discovered(method, pattern, ids, body, query) {
     if (!specification) specification = relayRequest(apiPaths.specification);
@@ -112,5 +134,13 @@ export function makeAdminApi(request) {
     dispatchJob: (id) => get(`${apiPaths.messagingAdmin}/dispatch-jobs/${idPart(id)}`),
     reconcileMessage: (id) => write("POST", `${apiPaths.messagingAdmin}/messages/${idPart(id)}/reconcile`, {}),
     reprocessEvent: (id) => write("POST", `${apiPaths.messagingAdmin}/webhook-events/${idPart(id)}/reprocess`, {}),
+    searchProvisioningNumbers: (body) =>
+      write("POST", apiPaths.adminAccountsSearchNumbers, body),
+    createAccountProvisioning: (body, idempotencyKey) =>
+      provisioningPost(apiPaths.adminAccounts, body, idempotencyKey),
+    purchaseOrgNumberProvisioning: (orgId, body, idempotencyKey) =>
+      provisioningPost(`${org(orgId)}/numbers`, body, idempotencyKey),
+    provisioningStatus: (id) => get(apiPaths.adminProvisioning(id)),
+    resumeProvisioning: (id) => write("POST", `${apiPaths.adminProvisioning(id)}/resume`, {}),
   };
 }

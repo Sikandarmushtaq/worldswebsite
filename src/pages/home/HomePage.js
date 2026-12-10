@@ -147,7 +147,7 @@ export default function HomePage() {
         <div className="grid3" style={{ marginTop: 26 }}>
           {[
             ['Two-way SMS', 'Follow up while it matters.', 'Reply in real time and save your team’s most common answers as reusable templates.', 'Open the shared inbox', '/dashboard/messages'],
-            ['Contact management', 'Keep customer context close.', 'Manage opt-in status, contact numbers, and conversation history together.', 'Explore team use cases', '/dashboard/contacts'],
+            ['Contact management', 'Keep customer context close.', 'Manage opt-in status, contact numbers, and conversation history together.', 'Explore team use cases', '/dashboard'],
             ['Analytics', 'See what gets delivered.', 'Track SMS volume, delivery rates, and unread conversations as campaigns go out.', 'View the dashboard', '/dashboard'],
           ].map(([tag, title, body, cta, path]) => (
             <div className="panel" key={title}>
