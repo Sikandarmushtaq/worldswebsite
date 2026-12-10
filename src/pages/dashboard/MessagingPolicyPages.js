@@ -138,7 +138,7 @@ export function WorkspaceSenderPage() {
   const list = useResource(messagingApi.numbers);
   return <section className="workspace-page admin-page">
     <Heading title="Sender Number" description="Review the assigned number and messaging readiness.">
-      <Link className="btn-outline" to="/dashboard/messages">Open Inbox</Link>
+      <button type="button" className="btn-primary" onClick={() => list.reload()}>Refresh Readiness</button>
     </Heading>
     <Resource resource={list}>{(data) => {
       const item = itemsOf(data?.numbers ?? data?.phoneNumbers ?? data?.assignments ?? data)[0] ?? data?.sender ?? data?.number;

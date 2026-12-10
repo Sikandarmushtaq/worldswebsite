@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { changePasswordPath } from './changePasswordPath';
 import { getAccount, sessionEvent, signIn } from './session';
 import { accessExpiry, parseTokens, readTokens, tokenStorageKey } from './tokenStore';
 
@@ -17,7 +18,7 @@ export function accountArea(account) {
 }
 
 export function accountHome(account) {
-  if (account?.must_change_password) return '/change-password';
+  if (account?.must_change_password) return changePasswordPath(account);
   const area = accountArea(account);
   return area === 'admin' ? '/admin' : area === 'user' ? '/dashboard' : null;
 }
@@ -35,7 +36,16 @@ export function AuthProvider({ children }) {
       if (current === revision.current) setState(authenticated(account));
     } catch (error) {
       if (current !== revision.current) return;
-      if (error.code === 'PASSWORD_CHANGE_REQUIRED') setState({ ...signedOut, phase: 'password-change' });
+      if (error.code === 'PASSWORD_CHANGE_REQUIRED') {
+        setState((previous) => ({
+          phase: 'password-change',
+          error: null,
+          account: previous.account
+            ? { ...previous.account, must_change_password: true }
+            : { must_change_password: true },
+        }));
+        return;
+      }
       else if (!readTokens()) setState(signedOut);
       else setState({ ...signedOut, phase: 'error', error });
     }

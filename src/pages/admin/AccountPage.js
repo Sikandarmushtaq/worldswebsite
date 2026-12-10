@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { KeyRound, LogOut, RefreshCw, ShieldCheck } from 'lucide-react';
+import { KeyRound, LogOut, RefreshCw } from 'lucide-react';
 import { apiSuccessMessage } from '../../api/client';
-import { apiConfigured, apiPaths, apiUrl } from '../../api/config';
 import { getAccount, getSessions, refreshSession, revokeSession, signOut } from '../../auth/session';
 import { ActionDialog, DataTable, Heading, Resource, Status, formatDate, useResource } from './adminUi';
 
@@ -14,7 +13,26 @@ export function AccountDetails({ user }) {
     ['Phone Verified', user.phone_verified ? user.phone_verified_at ? formatDate(user.phone_verified_at) : 'Yes' : 'No'], ['Created', formatDate(user.created_at)],
     ['Workspaces', user.workspaces?.map((item) => `${item.name} (${item.role})`).join(', ')],
   ];
-  return <dl className="admin-details">{fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value || '—'}</dd></div>)}</dl>;
+  return (
+    <div className="admin-table-scroll" tabIndex={0} role="region" aria-label="Current account">
+      <table className="admin-table account-sheet">
+        <thead>
+          <tr>
+            {fields.map(([label]) => (
+              <th key={label} scope="col">{label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            {fields.map(([label, value]) => (
+              <td key={label}>{value || '—'}</td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 export default function AccountPage({ admin = false }) {
@@ -35,17 +53,21 @@ export default function AccountPage({ admin = false }) {
 
   return <section className="workspace-page admin-page">
     <Heading title="Account & Sessions" description="Review your account and manage active sessions.">
+      <Link className="btn-primary" to={admin ? '/admin/change-password' : '/dashboard/change-password'}><KeyRound size={16} /> Change Password →</Link>
       <button type="button" className="btn-outline" onClick={() => open('logout')}><LogOut size={16} /> Sign Out</button>
+      <button type="button" className="btn-outline" onClick={() => open('refresh')}><RefreshCw size={16} /> Refresh Session</button>
+      <button type="button" className="btn-outline" onClick={() => open('logout-all')}>Sign Out All Sessions</button>
     </Heading>
-    <div className="admin-two-col">
-      <section className="workspace-panel admin-panel"><h2><ShieldCheck size={17} /> Current Account</h2><Resource resource={profile}>{(user) => <AccountDetails user={user} />}</Resource></section>
-      <section className="workspace-panel admin-panel"><h2><KeyRound size={17} /> Account Security</h2>
-        <Link to="/change-password" className="btn-outline">Change Password</Link>
-        {!admin && <Link to="/forgot-password" className="workspace-link">Request a reset link</Link>}
-        {admin && apiConfigured && <div className="workspace-actions"><a className="workspace-link" href={apiUrl(apiPaths.docs)} target="_blank" rel="noreferrer">API docs ↗</a><a className="workspace-link" href={apiUrl(apiPaths.specification)} target="_blank" rel="noreferrer">OpenAPI JSON ↗</a></div>}
-      </section>
-    </div>
-    <section className="workspace-panel admin-panel"><div className="workspace-heading"><h2>Active Sessions</h2><div className="workspace-actions"><button type="button" className="btn-outline" onClick={() => open('refresh')}><RefreshCw size={15} /> Refresh Session</button><button type="button" className="btn-outline" onClick={() => open('logout-all')}>Sign Out All</button></div></div>
+    <section className="workspace-panel admin-panel">
+      <h2>Current Account</h2>
+      <Resource resource={profile}>{(user) => <AccountDetails user={user} />}</Resource>
+    </section>
+    <section className="workspace-panel admin-panel">
+      <h2>Account Security</h2>
+      <p className="page-sub">Review account security and manage your credentials.</p>
+      {!admin && <Link to="/forgot-password" className="workspace-link">Request a reset link</Link>}
+    </section>
+    <section className="workspace-panel admin-panel"><div className="workspace-heading"><h2>Active Sessions</h2></div>
       <Resource resource={sessions}>{(data) => <DataTable label="Active sessions" rows={data.sessions || []} columns={['Device', 'IP Address', 'Created', 'Last Activity', 'Expires', 'Action']}>
         {(item) => <tr key={item.sessionId}><th scope="row" title={item.userAgent || undefined}>{item.deviceName || 'Unknown device'} {item.isCurrent && <Status value="Current" />}<small>{[item.browser, item.os].filter(Boolean).join(' · ') || 'Unknown browser'}</small></th><td>{item.ipAddress || '—'}</td><td>{formatDate(item.createdAt)}</td><td>{formatDate(item.lastActiveAt)}</td><td>{formatDate(item.expiresAt)}</td><td><button className="workspace-link" type="button" onClick={() => open('revoke', item)}>Revoke</button></td></tr>}
       </DataTable>}</Resource>

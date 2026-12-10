@@ -1,11 +1,23 @@
 import { useEffect } from 'react';
 import { Link, Outlet, useNavigate } from 'react-router-dom';
-import { Building2, Cable, LayoutDashboard, LayoutGrid, ListPlus, MessageSquare, Phone, ScanSearch, Settings, ShieldCheck, ShoppingCart } from 'lucide-react';
+import {
+  Building2,
+  Cable,
+  LayoutDashboard,
+  ListPlus,
+  MessageSquare,
+  Phone,
+  ScanSearch,
+  Settings,
+  ShoppingCart,
+} from 'lucide-react';
 import { useAuth } from '../../auth/AuthProvider';
 import { readTokens } from '../../auth/tokenStore';
 import { useToast } from '../../components/layout/ToastProvider';
 import WorkspaceFrame from '../../components/layout/WorkspaceFrame';
+import '../dashboard/workspace.css';
 import './admin.css';
+import '../../styles/dashboard-reference-late.css';
 
 const navMain = [
   { to: '/admin', end: true, label: 'Overview', icon: LayoutDashboard },
@@ -21,7 +33,7 @@ const navMain = [
 const navBottom = [{ to: '/admin/account', label: 'Account & Sessions', icon: Settings }];
 let welcomedSession;
 
-export default function AdminLayout({ themeSwitch }) {
+export default function AdminLayout() {
   const navigate = useNavigate();
   const { account } = useAuth();
   const notify = useToast();
@@ -32,12 +44,30 @@ export default function AdminLayout({ themeSwitch }) {
     notify(`Welcome, ${account.full_name || account.first_name || account.email || 'Admin'}.`);
   }, [account, notify]);
 
-  return <WorkspaceFrame navMain={navMain} navBottom={navBottom} workspaceName="Admin workspace" brandTo="/admin" brandLabel="BitChat admin"
-    storageKey="bitchat-admin-sidebar-pinned" searchPlaceholder="Search organizations or owners"
-    onSearch={(search) => navigate(`/admin/organizations${search ? `?${new URLSearchParams({ search: search.slice(0, 150) })}` : ''}`)}
-    contentClassName="relaydesk-admin" headerActions={<>
-      <Link className="admin-mode" to="/admin/account" aria-label="Admin account"><ShieldCheck size={16} /><span>Admin</span></Link>
-      {themeSwitch}<Link to="/" className="btn-outline gap-2" aria-label="Marketing home"><LayoutGrid size={16} /><span className="hidden sm:inline">Portal</span></Link>
-    </>}><Outlet /></WorkspaceFrame>;
+  return (
+    <WorkspaceFrame
+      navMain={navMain}
+      navBottom={navBottom}
+      workspaceName="Admin workspace"
+      navLabel="Operations"
+      changePasswordPath="/admin/change-password"
+      brandTo="/admin"
+      brandLabel="BitChat admin"
+      storageKey="bitchat-admin-sidebar-pinned"
+      searchPlaceholder="Search organizations or owners"
+      onSearch={(search) =>
+        navigate(`/admin/organizations${search ? `?${new URLSearchParams({ search: search.slice(0, 150) })}` : ''}`)
+      }
+      contentClassName="relaydesk-admin"
+      accountPath="/admin/account"
+      loginPath="/admin/login"
+      headerActions={
+        <Link to="/" className="btn-outline" aria-label="Marketing home">
+          Portal
+        </Link>
+      }
+    >
+      <Outlet />
+    </WorkspaceFrame>
+  );
 }
-

@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import ThemeSwitch from './components/layout/ThemeSwitch';
 import HomePage from './pages/home/HomePage';
 import LoginPage from './pages/auth/LoginPage';
 import { CheckResetEmailPage, ForgotPasswordPage, NewPasswordPage, PasswordUpdatedPage } from './pages/auth/RecoveryPages';
 import { AuthProvider } from './auth/AuthProvider';
-import { RequireAccount, RequirePasswordSession } from './auth/RequireAccount';
+import ChangePasswordRedirect from './auth/ChangePasswordRedirect';
+import { RequireAccount } from './auth/RequireAccount';
 import { ToastProvider } from './components/layout/ToastProvider';
 import SignupPage from './pages/auth/SignupPage';
 import SetupPage from './pages/auth/SetupPage';
@@ -28,25 +28,18 @@ import AccountPage from './pages/admin/AccountPage';
 import NumberOrders, { NumberOrderDetail } from './pages/admin/NumberOrders';
 import ManagedNumberDetail from './pages/admin/ManagedNumberDetail';
 import MessagingOperations from './pages/admin/MessagingOperations';
+import ChangePasswordPage from './pages/dashboard/ChangePasswordPage';
 import LiveMessagesPage from './pages/dashboard/LiveMessagesPage';
 import { MessagingPolicyPage, WorkspaceSenderPage } from './pages/dashboard/MessagingPolicyPages';
 import './styles/glass.css';
+import './styles/reference.css';
+import './styles/dashboard-reference.css';
+import './styles/auth-reference.css';
 
-const themeStorageKey = 'bitchat-theme';
-
-function readTheme() {
-  try {
-    return window.localStorage.getItem(themeStorageKey) === 'light' ? 'light' : 'dark';
-  } catch {
-    return 'dark';
-  }
-}
-
-function AppRoutes({ theme, toggleTheme }) {
+function AppRoutes() {
   const { pathname, hash, key } = useLocation();
   const isApp = /^\/(dashboard|admin)(?:\/|$)/.test(pathname) && pathname !== '/admin/login';
   const isHome = pathname === '/';
-  const themeSwitch = <ThemeSwitch isDark={theme === 'dark'} onToggle={toggleTheme} />;
 
   useEffect(() => {
     if (isApp) return undefined;
@@ -62,9 +55,9 @@ function AppRoutes({ theme, toggleTheme }) {
 
   return (
     <div className={isApp ? undefined : `marketing-wrap${isHome ? ' home-shell' : ''}`}>
-      {!isApp && <Navbar themeSwitch={themeSwitch} />}
+      {!isApp && <Navbar />}
       <Routes>
-        <Route path="/" element={<HomePage theme={theme} />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/admin/login" element={<LoginPage admin />} />
         <Route path="/signup" element={<SignupPage />} />
@@ -73,27 +66,30 @@ function AppRoutes({ theme, toggleTheme }) {
         <Route path="/reset-password" element={<NewPasswordPage />} />
         <Route path="/password/reset" element={<NewPasswordPage />} />
         <Route path="/auth/reset-password" element={<NewPasswordPage />} />
-        <Route path="/change-password" element={<RequirePasswordSession><NewPasswordPage change /></RequirePasswordSession>} />
+        <Route path="/change-password" element={<ChangePasswordRedirect />} />
         <Route path="/password-updated" element={<PasswordUpdatedPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route element={<RequireAccount area="user" />}>
           <Route path="/setup" element={<SetupPage />} />
-          <Route path="/dashboard" element={<DashboardLayout themeSwitch={themeSwitch} />}>
+          <Route path="/dashboard" element={<DashboardLayout />}>
             <Route index element={<UserOverview />} />
-            {['bulk-sms', 'bulk-sms/new', 'templates', 'contacts', 'contacts/new', 'more', 'support'].map((feature) => <Route key={feature} path={feature} element={<WorkspaceFeaturePage feature={feature} />} />)}
+            {['bulk-sms', 'bulk-sms/new', 'templates', 'contacts', 'contacts/new', 'more', 'support'].map((feature) => (
+              <Route key={feature} path={feature} element={<WorkspaceFeaturePage feature={feature} />} />
+            ))}
             <Route path="messages" element={<LiveMessagesPage />} />
             <Route path="sender" element={<WorkspaceSenderPage />} />
             <Route path="messaging-policy" element={<MessagingPolicyPage />} />
             <Route path="users/new" element={<ProvisionPage member />} />
+            <Route path="change-password" element={<ChangePasswordPage />} />
             <Route path="account" element={<AccountPage />} />
-            <Route path="settings" element={<AccountPage />} />
+            <Route path="settings" element={<Navigate to="/dashboard/settings/profile" replace />} />
             <Route path="settings/profile" element={<UserProfile />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Route>
         </Route>
         <Route element={<RequireAccount area="admin" />}>
-          <Route path="/admin" element={<AdminLayout themeSwitch={themeSwitch} />}>
+          <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminOverview />} />
             <Route path="organizations" element={<OrganizationsPage />} />
             <Route path="organizations/:id" element={<OrganizationDetail />} />
@@ -107,6 +103,7 @@ function AppRoutes({ theme, toggleTheme }) {
             <Route path="number-orders" element={<NumberOrders />} />
             <Route path="number-orders/:id" element={<NumberOrderDetail />} />
             <Route path="messaging" element={<MessagingOperations />} />
+            <Route path="change-password" element={<ChangePasswordPage admin />} />
             <Route path="account" element={<AccountPage admin />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Route>
@@ -118,26 +115,12 @@ function AppRoutes({ theme, toggleTheme }) {
   );
 }
 
-function App() {
-  const [theme, setTheme] = useState(readTheme);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(themeStorageKey, theme);
-    } catch {
-      // The switch still works when browser storage is unavailable.
-    }
-  }, [theme]);
-
-  const toggleTheme = () => setTheme((current) => current === 'dark' ? 'light' : 'dark');
-
+export default function App() {
   return (
     <BrowserRouter>
-      <div className="glass-theme" data-theme={theme}>
-        <ToastProvider><AuthProvider><AppRoutes theme={theme} toggleTheme={toggleTheme} /></AuthProvider></ToastProvider>
+      <div className="glass-theme concept-2" data-theme="light">
+        <ToastProvider><AuthProvider><AppRoutes /></AuthProvider></ToastProvider>
       </div>
     </BrowserRouter>
   );
 }
-
-export default App;

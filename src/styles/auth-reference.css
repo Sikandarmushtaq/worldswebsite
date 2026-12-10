@@ -1,0 +1,294 @@
+/* Marketing auth — Reference 02 split layout (login, reset, signup) */
+
+.glass-theme.concept-2 .marketing-wrap {
+  background: radial-gradient(ellipse at 75% 5%, #e9c9a94d, transparent 30%) var(--bg);
+}
+
+.glass-theme.concept-2 .reference-auth-shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+  max-width: 1100px;
+  min-height: calc(100dvh - 72px);
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 50px) 5% 56px;
+  background: transparent;
+}
+
+.glass-theme.concept-2 .reference-auth-shell.is-compact {
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
+}
+
+.glass-theme.concept-2 .reference-auth-art {
+  display: grid;
+  align-content: center;
+  gap: 22px;
+  min-height: 370px;
+  padding: 45px;
+  border-radius: var(--radius);
+  background: var(--wash);
+}
+
+.glass-theme.concept-2 .reference-auth-art h2 {
+  margin: 0;
+  font: 700 clamp(1.75rem, 3.6vw, 2.75rem) / 1.08 var(--display);
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .reference-auth-art > p {
+  margin: 0;
+  max-width: 28rem;
+  color: var(--muted);
+}
+
+.glass-theme.concept-2 .reference-auth-symbol {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.glass-theme.concept-2 .reference-auth-bubble {
+  display: table;
+  max-width: 86%;
+  margin: 4px 0;
+  padding: 13px 15px;
+  border-radius: 14px 14px 14px 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.glass-theme.concept-2 .reference-auth-bubble.is-out {
+  margin-left: auto;
+  background: var(--bubble);
+  border-radius: 14px 14px 3px 14px;
+}
+
+.glass-theme.concept-2 .reference-auth-panel {
+  padding: clamp(24px, 4vw, 35px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 2px 9px #58442a0b;
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .reference-auth-eyebrow {
+  margin-bottom: 16px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.glass-theme.concept-2 .reference-auth-panel h1 {
+  margin: 0;
+  font: 700 clamp(1.85rem, 3.5vw, 2.35rem) / 1.08 var(--display);
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .reference-auth-lead {
+  margin: 15px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.glass-theme.concept-2 .reference-auth-body {
+  margin-top: 18px;
+}
+
+.glass-theme.concept-2 .reference-auth-form {
+  display: grid;
+  gap: 14px;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .reference-auth-panel .field label {
+  margin: 0;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .input-wrap {
+  position: relative;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .field input:focus,
+.glass-theme.concept-2 .reference-auth-panel .field textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .input-wrap input {
+  padding-right: 40px;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .input-icon,
+.glass-theme.concept-2 .reference-auth-panel .password-visibility {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.glass-theme.concept-2 .reference-auth-panel .password-visibility {
+  display: grid;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .login-password-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .check-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .reference-auth-panel .check-line input {
+  width: auto;
+  accent-color: var(--accent);
+}
+
+.glass-theme.concept-2 .reference-auth-submit {
+  display: flex;
+  width: 100%;
+  margin-top: 6px;
+  min-height: 44px;
+  border-radius: 999px;
+  box-shadow: none !important;
+}
+
+.glass-theme.concept-2 .reference-auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.glass-theme.concept-2 .reference-auth-actions .btn-outline {
+  border-radius: 999px;
+}
+
+.glass-theme.concept-2 .reference-auth-notice.recovery-resend {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .link-blue,
+.glass-theme.concept-2 .reference-auth-actions a {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.glass-theme.concept-2 .reference-auth-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 17px;
+  margin-top: 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .reference-error {
+  margin: 0;
+  color: #c45a4a;
+  font-size: 0.875rem;
+}
+
+.glass-theme.concept-2 .reference-auth-panel .recovery-strength {
+  margin-top: 4px;
+  padding: 14px 17px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--wash);
+}
+
+.glass-theme.concept-2 .reference-auth-panel .recovery-strength-meter span[data-met='true'] {
+  background: var(--active);
+}
+
+.glass-theme.concept-2 .reference-auth-panel .recovery-strength li[data-met='true'] {
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .reference-auth-result {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.glass-theme.concept-2 .reference-auth-result div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.glass-theme.concept-2 .reference-auth-result dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .glass-theme.concept-2 .reference-auth-shell {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    min-height: 0;
+  }
+
+  .glass-theme.concept-2 .reference-auth-art {
+    min-height: 0;
+    padding: 25px;
+  }
+
+  .glass-theme.concept-2 .reference-auth-art h2 {
+    font-size: 1.65rem;
+  }
+}

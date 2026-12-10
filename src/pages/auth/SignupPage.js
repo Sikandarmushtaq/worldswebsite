@@ -1,12 +1,17 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import './account-setup.css';
+import AuthMarketingLayout from '../../components/auth/AuthMarketingLayout';
 
 export default function SignupPage() {
-  return <main className="auth-page reference-auth">
-    <section className="auth-card reference-card login-card">
-      <header><h1>Request Workspace Access</h1><p className="sub">Ask your organization owner to create your BitChat account. Use the temporary password they provide to sign in and set your own password.</p></header>
-      <Link className="btn-primary signup-submit" to="/login">Go to Sign In <ArrowRight size={15} /></Link>
-    </section>
-  </main>;
+  return (
+    <AuthMarketingLayout
+      title="Request Workspace Access"
+      description="Ask your organization owner to create your BitChat account. Use the temporary password they provide to sign in and set your own password."
+      actions={<Link to="/login"><ArrowRight size={14} /> Go to Sign In</Link>}
+    >
+      <Link className="btn-primary reference-auth-submit" to="/login">
+        Go to Sign In <ArrowRight size={15} />
+      </Link>
+    </AuthMarketingLayout>
+  );
 }

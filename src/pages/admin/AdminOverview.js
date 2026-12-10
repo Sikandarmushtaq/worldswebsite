@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { Link } from "react-router-dom";
-import { Activity, Building2, Cable, Phone, Plus } from "lucide-react";
+import { Activity, Building2, Cable, Phone } from "lucide-react";
 import { useAdmin } from "./AdminContext";
 import { apiConfigured, apiPaths, apiUrl } from "../../api/config";
 import {
@@ -57,18 +57,29 @@ export default function AdminOverview() {
         description="Manage organizations, provisioning, and RelayDesk provider resources."
       >
         <Link to="/admin/provision" className="btn-primary">
-          <Plus size={16} /> New Organization
+          New Organization →
+        </Link>
+        <Link to="/admin/organizations" className="btn-outline">
+          Manage Organizations
+        </Link>
+        <Link to="/admin/providers" className="btn-outline">
+          Provider Accounts
+        </Link>
+        <Link to="/admin/phone-numbers" className="btn-outline">
+          Number Inventory
         </Link>
       </Heading>
       <div className="admin-overview-stats">
         <div className="kpi">
           <label>Organizations</label>
           <strong>{organizations.data?.total ?? "—"}</strong>
+          <small>On this platform</small>
         </div>
         {["Active", "Suspended", "Inactive"].map((status, index) => (
           <div className="kpi" key={status}>
             <label>{status}</label>
             <strong>{counts.data?.[index]?.total ?? "—"}</strong>
+            <small>By lifecycle status</small>
           </div>
         ))}
       </div>
@@ -81,51 +92,53 @@ export default function AdminOverview() {
           </Link>
         ))}
       </div>
-      <section className="workspace-panel admin-panel">
-        <div className="workspace-heading">
-          <h2>Recent Organizations</h2>
-          <Link className="workspace-link" to="/admin/organizations">
-            View all →
-          </Link>
-        </div>
-        <Resource resource={organizations}>
-          {(data) => (
-            <DataTable
-              label="Recent organizations"
-              rows={itemsOf(data)}
-              columns={["Organization", "Owner", "Status", "Created"]}
-            >
-              {(item) => (
-                <tr key={item.id}>
-                  <th scope="row">
-                    <Link to={`/admin/organizations/${item.id}`}>
-                      {item.name}
-                    </Link>
-                  </th>
-                  <td>{item.owner?.fullName || "No owner"}</td>
-                  <td>
-                    <Status value={item.status} />
-                  </td>
-                  <td>{formatDate(item.createdAt)}</td>
-                </tr>
-              )}
-            </DataTable>
-          )}
-        </Resource>
-      </section>
-      <section className="workspace-panel admin-panel">
-        <div className="workspace-heading">
-          <h2>
-            <Activity size={17} /> API Connection
-          </h2>
-          {apiConfigured && (
-            <a className="btn-outline" href={apiUrl(apiPaths.health)} target="_blank" rel="noreferrer">
-              View Service Health
-            </a>
-          )}
-        </div>
-        <Status value={organizations.loading ? "Checking" : organizations.error ? "Connection Unconfirmed" : "Connected"} />
-      </section>
+      <div className="admin-overview-split">
+        <section className="workspace-panel admin-panel">
+          <div className="workspace-heading">
+            <h2>Recent Organizations</h2>
+            <Link className="workspace-link" to="/admin/organizations">
+              View all →
+            </Link>
+          </div>
+          <Resource resource={organizations}>
+            {(data) => (
+              <DataTable
+                label="Recent organizations"
+                rows={itemsOf(data)}
+                columns={["Organization", "Owner", "Status", "Created"]}
+              >
+                {(item) => (
+                  <tr key={item.id}>
+                    <th scope="row">
+                      <Link to={`/admin/organizations/${item.id}`}>
+                        {item.name}
+                      </Link>
+                    </th>
+                    <td>{item.owner?.fullName || "No owner"}</td>
+                    <td>
+                      <Status value={item.status} />
+                    </td>
+                    <td>{formatDate(item.createdAt)}</td>
+                  </tr>
+                )}
+              </DataTable>
+            )}
+          </Resource>
+        </section>
+        <section className="workspace-panel admin-panel">
+          <div className="workspace-heading">
+            <h2>
+              <Activity size={17} /> API Connection
+            </h2>
+            {apiConfigured && (
+              <a className="btn-outline" href={apiUrl(apiPaths.health)} target="_blank" rel="noreferrer">
+                View Service Health
+              </a>
+            )}
+          </div>
+          <Status value={organizations.loading ? "Checking" : organizations.error ? "Connection Unconfirmed" : "Connected"} />
+        </section>
+      </div>
     </section>
   );
 }

@@ -9,6 +9,7 @@ import { messagingApi, smsUseCases } from './messagingApi';
 import { normalizePhoneSearch, normalizeRecipient, phoneSearchCountry } from './recipientNumber';
 import RecipientField from './RecipientField';
 import './messages.css';
+import '../../styles/dashboard-reference-late.css';
 
 const numberId = (number) => number?.managedPhoneNumberId ?? number?.id;
 const messageId = (message) => String(message.messageId ?? message.id);
@@ -179,7 +180,7 @@ export default function LiveMessagesPage() {
   return <div className={`msg-layout reference-inbox${id ? ' thread-open' : ''}`}>
     <aside className="msg-list-col" aria-label="Inbox conversations">
       <div className="inbox-head">
-        <div className="inbox-heading"><h1>Inbox</h1><button type="button" className="btn-primary" disabled={!(senderReady && senderId)} onClick={() => setCompose(true)}><SquarePen size={14} /> New SMS</button></div>
+        <div className="inbox-heading"><div><h1>Shared Inbox</h1><p className="inbox-tagline">Two-way SMS conversations with your customers.</p></div><button type="button" className="btn-primary" disabled={!(senderReady && senderId)} onClick={() => setCompose(true)}><SquarePen size={14} /> New SMS</button></div>
         <form className="inbox-search phone-search" key={`${search}:${country}`} onSubmit={(event) => {
           event.preventDefault();
           setPage(1);

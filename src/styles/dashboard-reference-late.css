@@ -1,0 +1,1159 @@
+/* Concept 02 dashboard skin — load AFTER workspace.css / messages.css / admin.css */
+
+.glass-theme.concept-2 .dash-shell {
+  --workspace-surface: var(--paper);
+  --workspace-subtle: var(--wash);
+  --workspace-soft: var(--active);
+  --workspace-soft-ink: var(--activeink);
+  --workspace-stop: var(--accent);
+  background: radial-gradient(ellipse at 75% 5%, #e9c9a94d, transparent 30%) var(--bg);
+}
+
+.glass-theme.concept-2 .dash-shell .dash-side {
+  --sidebar-expanded-width: 248px;
+  --sidebar-expanded-padding: 13px;
+  --sidebar-link-padding: 11px;
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch;
+  height: 100%;
+  min-height: 0;
+  background: var(--nav) !important;
+  border-right: 1px solid var(--line);
+  padding: 20px 13px !important;
+  gap: 15px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.glass-theme.concept-2 .dash-shell .dash-side.is-collapsed {
+  padding: 20px var(--sidebar-rail-padding) !important;
+}
+
+@media (hover: hover) {
+  .glass-theme.concept-2 .dash-shell .dash-side.is-collapsed:hover {
+    padding: 20px 13px !important;
+  }
+
+  .glass-theme.concept-2 .dash-shell .is-collapsed:hover .dash-side-logo {
+    flex-direction: row;
+    min-height: 0;
+  }
+}
+
+.glass-theme.concept-2 .dash-side-logo,
+.glass-theme.concept-2 .dash-side .dash-brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 29px;
+  margin: 0;
+  padding: 0 10px;
+}
+
+.glass-theme.concept-2 .dash-shell .is-collapsed .dash-side-logo {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.glass-theme.concept-2 .dash-nav-block {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  gap: 0;
+}
+
+.glass-theme.concept-2 .dash-nav-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden auto;
+}
+
+.glass-theme.concept-2 .dash-side .brand-mark,
+.glass-theme.concept-2 .brand-mark {
+  display: grid !important;
+  width: 36px !important;
+  height: 29px !important;
+  place-items: center;
+  border-radius: 50% 50% 50% 12% !important;
+  background: var(--accent) !important;
+  color: var(--on) !important;
+  box-shadow: none !important;
+}
+
+.glass-theme.concept-2 .dash-side .brand-mark::before {
+  content: '···';
+  font: bold 17px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.glass-theme.concept-2 .dash-brand strong,
+.glass-theme.concept-2 .dash-brand .side-label {
+  font: 800 24px/1 var(--display);
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .dash-side .workspace {
+  flex: none;
+  margin: 0 !important;
+  padding: 13px 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: #e9e4d5;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.glass-theme.concept-2 .dash-side .workspace small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  opacity: 0.65;
+}
+
+.glass-theme.concept-2 .dash-side .navlabel {
+  flex: none;
+  margin: 0 10px 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.glass-theme.concept-2 .dash-shell .is-collapsed .glass-nav-link {
+  justify-content: center;
+  padding-inline: 0 !important;
+}
+
+.glass-theme.concept-2 .dash-shell .is-collapsed .side-label {
+  display: none;
+}
+
+.glass-theme.concept-2 .dash-shell .is-collapsed:hover .glass-nav-link {
+  justify-content: flex-start;
+  padding-inline: 11px !important;
+}
+
+.glass-theme.concept-2 .dash-shell .is-collapsed:hover .workspace.side-label,
+.glass-theme.concept-2 .dash-shell .is-collapsed:hover .navlabel.side-label,
+.glass-theme.concept-2 .dash-shell .is-collapsed:hover .side-label {
+  display: inline;
+}
+
+.glass-theme.concept-2 .dash-shell .is-collapsed:hover .dash-side-logo {
+  justify-content: flex-start;
+  padding-inline: 10px;
+}
+
+.glass-theme.concept-2 .dash-shell .dash-side .glass-nav-link {
+  min-height: 0;
+  margin-bottom: 2px;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--navtext) !important;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 11px;
+}
+
+.glass-theme.concept-2 .dash-shell .dash-side .glass-nav-link svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: inherit;
+  opacity: 0.88;
+}
+
+.glass-theme.concept-2 .dash-shell .dash-side .glass-nav-link:hover {
+  background: var(--navhover);
+}
+
+.glass-theme.concept-2 .dash-shell .dash-side .glass-nav-link.on {
+  background: var(--active) !important;
+  color: var(--activeink) !important;
+  border-color: transparent !important;
+  font-weight: 750;
+}
+
+.glass-theme.concept-2 .dash-shell .dash-side .glass-nav-link.on::before {
+  display: none !important;
+  content: none !important;
+}
+
+.glass-theme.concept-2 .dash-shell .dash-side .glass-nav-link.on svg {
+  color: currentColor !important;
+  opacity: 1;
+}
+
+.glass-theme.concept-2 .dash-side .side-bottom {
+  flex: none;
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--navline) !important;
+}
+
+.glass-theme.concept-2 .dash-side .side-bottom .glass-nav-link {
+  color: var(--navtext) !important;
+  font-weight: 600;
+}
+
+.glass-theme.concept-2 .dash-shell .dash-side .side-bottom .glass-nav-link.on {
+  background: var(--active) !important;
+  color: var(--activeink) !important;
+}
+
+.glass-theme.concept-2 .dash-shell .dashboard-pin-control {
+  position: absolute !important;
+  top: 18px;
+  right: 6px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  margin: 0 !important;
+  overflow: hidden;
+}
+
+.glass-theme.concept-2 .dash-shell .dashboard-pin-tip {
+  display: none;
+}
+
+.glass-theme.concept-2 .dash-shell .dashboard-pin:is(:hover, :focus-visible) + .dashboard-pin-tip {
+  display: block;
+  overflow: visible;
+}
+
+.glass-theme.concept-2 .dash-shell .dashboard-pin {
+  width: 26px !important;
+  height: 26px !important;
+  border: 0 !important;
+  border-radius: 999px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--muted);
+  opacity: 0;
+}
+
+.glass-theme.concept-2 .dash-side:not(.is-collapsed):hover .dashboard-pin,
+.glass-theme.concept-2 .dash-side.is-collapsed .dashboard-pin,
+.glass-theme.concept-2 .dashboard-pin:focus-visible {
+  opacity: 0.55;
+}
+
+.glass-theme.concept-2 .dashboard-pin:hover,
+.glass-theme.concept-2 .dashboard-pin:focus-visible {
+  opacity: 1 !important;
+  color: var(--accent);
+  background: var(--wash) !important;
+}
+
+.glass-theme.concept-2 .dash-top,
+.glass-theme.concept-2 .dash-top.glass-surface {
+  height: auto;
+  min-height: 0;
+  padding: 12px 26px !important;
+  background: transparent !important;
+  border-bottom: 0 !important;
+  justify-content: space-between;
+}
+
+.glass-theme.concept-2 .dash-search {
+  flex: 1 1 auto;
+  max-width: 380px;
+  margin: 0 !important;
+}
+
+.glass-theme.concept-2 .dash-search input {
+  padding: 11px 13px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  background: var(--paper) !important;
+  box-shadow: none !important;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.glass-theme.concept-2 .dash-search svg,
+.glass-theme.concept-2 .dash-search .kbd {
+  display: none !important;
+}
+
+.glass-theme.concept-2 .dash-search.phone-search {
+  display: grid;
+  grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.glass-theme.concept-2 .dash-search.phone-search select {
+  min-height: 42px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.glass-theme.concept-2 .dash-search.phone-search input {
+  padding-left: 12px !important;
+}
+
+.glass-theme.concept-2 .dash-top-actions {
+  gap: 10px;
+  flex: none;
+}
+
+.glass-theme.concept-2 .dash-top-actions > .btn-outline {
+  min-height: 35px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.glass-theme.concept-2 .dash-top-actions > .btn-outline svg {
+  display: none;
+}
+
+.glass-theme.concept-2 .admin-mode {
+  min-height: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.glass-theme.concept-2 .admin-mode:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+
+.glass-theme.concept-2 .admin-mode svg {
+  display: none;
+}
+
+.glass-theme.concept-2 .appbar-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.glass-theme.concept-2 .avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--ink);
+  font-weight: 750;
+  font-size: 12px;
+}
+
+.glass-theme.concept-2 .dash-account-menu {
+  position: relative;
+  flex: none;
+}
+
+.glass-theme.concept-2 .dash-avatar-btn {
+  border: 1px solid var(--line);
+  padding: 0;
+  cursor: pointer;
+  transition: 0.18s;
+}
+
+.glass-theme.concept-2 .dash-avatar-btn:hover,
+.glass-theme.concept-2 .dash-avatar-btn[aria-expanded='true'] {
+  border-color: var(--accent);
+  background: var(--paper);
+  box-shadow: 0 2px 10px #31251c12;
+}
+
+.glass-theme.concept-2 .dash-account-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 90;
+  min-width: 212px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 14px 40px #31251c1a;
+}
+
+.glass-theme.concept-2 .dash-account-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.glass-theme.concept-2 .dash-account-item:hover {
+  background: var(--wash);
+  color: var(--accent);
+}
+
+.glass-theme.concept-2 .dash-content {
+  padding: 26px 32px 30px;
+}
+
+.glass-theme.concept-2 .dash-content.is-messages {
+  padding: 0;
+}
+
+.glass-theme.concept-2 .btn-primary {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on) !important;
+  box-shadow: none !important;
+  border-radius: 999px;
+  font-weight: 650;
+}
+
+.glass-theme.concept-2 .btn-outline {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.glass-theme.concept-2 body.app :is(h1, .page-title) {
+  font: 700 34px/1.08 var(--display) !important;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .page-sub {
+  margin-top: 4px !important;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.glass-theme.concept-2 body.app :is(h2, h3) {
+  font-family: var(--display) !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.glass-theme.concept-2 .workspace-page {
+  gap: 14px;
+}
+
+.glass-theme.concept-2 .workspace-heading {
+  margin-bottom: 18px;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.glass-theme.concept-2 .workspace-heading :is(.btn-outline, .btn-primary),
+.glass-theme.concept-2 .workspace-actions :is(.btn-outline, .btn-primary) {
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 8px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.glass-theme.concept-2 .admin-panel {
+  padding: 18px;
+}
+
+.glass-theme.concept-2 .kpi,
+.glass-theme.concept-2 .workspace-panel,
+.glass-theme.concept-2 .admin-panel.workspace-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius) !important;
+  box-shadow: none;
+}
+
+.glass-theme.concept-2 .admin-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 1px;
+}
+
+.glass-theme.concept-2 .admin-overview-stats .kpi {
+  padding: 17px 18px;
+}
+
+.glass-theme.concept-2 .admin-overview-stats .kpi label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.glass-theme.concept-2 .admin-overview-stats .kpi strong {
+  font: 700 clamp(20px, 2vw, 31px) / 1.2 Arial, sans-serif;
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .admin-overview-stats .kpi small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.glass-theme.concept-2 .relaydesk-user .admin-overview-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.glass-theme.concept-2 .relaydesk-user .admin-overview-stats .kpi:nth-child(3) strong {
+  font-size: clamp(16px, 1.7vw, 24px);
+}
+
+.glass-theme.concept-2 .relaydesk-admin .admin-overview-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.glass-theme.concept-2 .admin-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.glass-theme.concept-2 .admin-overview-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.glass-theme.concept-2 .admin-shortcuts > a.workspace-panel {
+  color: inherit;
+  text-decoration: none;
+}
+
+.glass-theme.concept-2 .admin-shortcuts > a.workspace-panel strong {
+  font-family: var(--display);
+  font-size: 1.02rem;
+}
+
+.glass-theme.concept-2 .admin-shortcuts svg {
+  color: var(--accent);
+}
+
+.glass-theme.concept-2 .admin-panel > h2,
+.glass-theme.concept-2 .admin-panel .workspace-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 700 1.12rem/1.25 var(--display);
+}
+
+.glass-theme.concept-2 .admin-panel .workspace-heading {
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.glass-theme.concept-2 .admin-table thead th,
+.glass-theme.concept-2 .contacts-table thead th {
+  background: var(--wash);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.glass-theme.concept-2 .admin-status[data-tone='positive'] {
+  border: 0;
+  background: var(--wash) !important;
+  color: var(--ink) !important;
+}
+
+.glass-theme.concept-2 .admin-tabs button[aria-pressed='true'],
+.glass-theme.concept-2 .contact-filters button[aria-pressed='true'] {
+  border-color: transparent !important;
+  background: var(--active) !important;
+  color: var(--activeink) !important;
+}
+
+.glass-theme.concept-2 .workspace-link {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.glass-theme.concept-2 .account-sheet {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.glass-theme.concept-2 .dash-menu-btn {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .dash-side-backdrop,
+.glass-theme.concept-2 .dash-top-title {
+  display: none;
+}
+
+.glass-theme.concept-2 .dash-top-title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (min-width: 901px) {
+  .glass-theme.concept-2 .dash-menu-btn,
+  .glass-theme.concept-2 .dash-top-title,
+  .glass-theme.concept-2 .dash-side-backdrop {
+    display: none !important;
+  }
+
+  .glass-theme.concept-2 .dash-top {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .glass-theme.concept-2 .dash-search {
+    order: 0;
+    flex: 1 1 auto;
+  }
+
+  .glass-theme.concept-2 .dash-top-actions {
+    order: 1;
+  }
+}
+
+.glass-theme.concept-2 .feature-empty {
+  justify-items: center;
+  text-align: center;
+  padding: clamp(36px, 6vw, 56px) clamp(20px, 4vw, 36px);
+}
+
+.glass-theme.concept-2 .feature-empty-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  margin-bottom: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--wash);
+}
+
+.glass-theme.concept-2 .feature-empty-mark::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.glass-theme.concept-2 .feature-empty > h2 {
+  margin: 0;
+  font: 700 1.35rem/1.3 var(--display);
+}
+
+.glass-theme.concept-2 .feature-empty > p.s {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.glass-theme.concept-2 .feature-empty > a.btn-outline {
+  margin-top: 8px;
+  min-width: 11rem;
+}
+
+.glass-theme.concept-2 .feature-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.glass-theme.concept-2 .feature-action-bar:hover {
+  border-color: var(--shape);
+}
+
+.glass-theme.concept-2 .reference-inbox .btn-primary {
+  box-shadow: none !important;
+}
+
+.glass-theme.concept-2 .reference-inbox .conv-item.on::before {
+  width: 3px !important;
+  background: var(--active) !important;
+}
+
+.glass-theme.concept-2 .reference-inbox .conv-item.on .av {
+  border-color: var(--shape) !important;
+  background: var(--wash) !important;
+  color: var(--ink) !important;
+}
+
+.glass-theme.concept-2 .reference-inbox .msg-bubble.me {
+  margin-left: 0;
+  border-color: #cfd6bc !important;
+  border-radius: 16px 16px 6px 16px;
+  background: var(--bubble) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+.glass-theme.concept-2 .chat-active,
+.glass-theme.concept-2 .reference-inbox .chat-active {
+  background: var(--wash) !important;
+  color: var(--ink) !important;
+}
+
+.glass-theme.concept-2 .template-source svg {
+  background: var(--wash) !important;
+  color: var(--ink) !important;
+}
+
+.glass-theme.concept-2 .workflow-buttons button[aria-pressed='true'],
+.glass-theme.concept-2 .campaign-progress li[data-complete='true'] button,
+.glass-theme.concept-2 .campaign-progress li button[aria-current='step'] {
+  border-color: var(--active) !important;
+  background: var(--active) !important;
+  color: var(--activeink) !important;
+}
+
+.glass-theme.concept-2 .workspace-pill[data-tone='lime'] {
+  background: var(--wash);
+  color: var(--ink);
+}
+
+/* Dashboard buttons — Concept 02 hovers (override legacy glass lime) */
+.glass-theme.concept-2 body.app :is(.btn-primary, button.btn-primary):hover:not(:disabled) {
+  background: #8f422c !important;
+  border-color: #8f422c !important;
+  color: var(--on) !important;
+  box-shadow: 0 4px 14px #a950342e;
+  transform: translateY(-1px);
+}
+
+.glass-theme.concept-2 body.app :is(.btn-outline, button.btn-outline):hover:not(:disabled) {
+  background: var(--wash) !important;
+  border-color: #cfc4b4 !important;
+  color: var(--ink) !important;
+  transform: translateY(-1px);
+}
+
+.glass-theme.concept-2 body.app .glass-nav-link:hover {
+  background: var(--navhover);
+  color: var(--navtext);
+}
+
+.glass-theme.concept-2 body.app .workspace-link:hover,
+.glass-theme.concept-2 body.app .admin-table .workspace-link:hover,
+.glass-theme.concept-2 body.app button.workspace-link:hover:not(:disabled) {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.glass-theme.concept-2 body.app .admin-tabs button:hover:not([aria-pressed='true']),
+.glass-theme.concept-2 body.app .admin-pager button:hover:not(:disabled),
+.glass-theme.concept-2 body.app .admin-row-actions button:hover:not(:disabled),
+.glass-theme.concept-2 body.app .contact-filters button:hover:not([aria-pressed='true']) {
+  background: var(--wash);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 body.app .admin-shortcuts > a.workspace-panel:hover {
+  border-color: var(--accent);
+  background: var(--paper);
+}
+
+.glass-theme.concept-2 body.app .modal-card.dashboard-dialog {
+  background: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 25px 90px #31251c22 !important;
+  backdrop-filter: none !important;
+}
+
+.glass-theme.concept-2 body.app .dashboard-dialog .field :is(input, select, textarea),
+.glass-theme.concept-2 body.app .dashboard-dialog .admin-field :is(input, select, textarea) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.glass-theme.concept-2 body.app .dashboard-dialog .field :is(input, select, textarea):focus,
+.glass-theme.concept-2 body.app .dashboard-dialog .admin-field :is(input, select, textarea):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #a9503424;
+  outline: none;
+}
+
+@media (max-width: 1100px) {
+  .glass-theme.concept-2 .workspace-heading {
+    flex-wrap: wrap;
+  }
+
+  .glass-theme.concept-2 .workspace-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .glass-theme.concept-2 .dash-shell {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
+  .glass-theme.concept-2 .dash-menu-btn {
+    display: inline-flex;
+  }
+
+  .glass-theme.concept-2 .dash-top-title {
+    display: block;
+    flex: 1 1 auto;
+  }
+
+  .glass-theme.concept-2 .dash-side-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: rgb(28 26 22 / 42%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .glass-theme.concept-2 .dash-shell.is-nav-open .dash-side-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .glass-theme.concept-2 .dash-shell .dash-side {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    width: min(292px, 92vw) !important;
+    max-width: none;
+    height: 100dvh !important;
+    transform: translateX(-108%);
+    transition: transform 0.22s ease;
+    box-shadow: none;
+    overflow: hidden auto;
+  }
+
+  .glass-theme.concept-2 .dash-shell.is-nav-open .dash-side {
+    transform: translateX(0);
+    box-shadow: 12px 0 40px rgb(49 37 28 / 16%);
+  }
+
+  .glass-theme.concept-2 .dash-shell .dashboard-pin-control {
+    display: none !important;
+  }
+
+  .glass-theme.concept-2 .dash-shell .is-collapsed .side-label,
+  .glass-theme.concept-2 .dash-shell .dash-side.is-collapsed .workspace.side-label,
+  .glass-theme.concept-2 .dash-shell .dash-side.is-collapsed .navlabel.side-label {
+    display: block !important;
+  }
+
+  .glass-theme.concept-2 .dash-shell .dash-side.is-collapsed .glass-nav-link {
+    justify-content: flex-start !important;
+    padding-inline: 11px !important;
+  }
+
+  .glass-theme.concept-2 .dash-shell .dash-side.is-collapsed .dash-side-logo {
+    justify-content: flex-start !important;
+    padding-inline: 10px !important;
+  }
+
+  .glass-theme.concept-2 .dash-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .glass-theme.concept-2 .appbar-label {
+    display: none;
+  }
+
+  .glass-theme.concept-2 .dash-top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 10px 12px;
+    min-height: 0;
+    padding: 10px 12px 12px !important;
+  }
+
+  .glass-theme.concept-2 .dash-menu-btn {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .glass-theme.concept-2 .dash-top-title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .glass-theme.concept-2 .dash-top-actions {
+    grid-column: 3;
+    grid-row: 1;
+    margin-left: 0;
+    gap: 6px;
+  }
+
+  .glass-theme.concept-2 .dash-search,
+  .glass-theme.concept-2 .dash-search.phone-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+    width: 100%;
+    margin: 0 !important;
+  }
+
+  .glass-theme.concept-2 .dash-top-actions .btn-outline {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .glass-theme.concept-2 .dash-content {
+    padding: 16px 14px;
+  }
+
+  .glass-theme.concept-2 .relaydesk-user .admin-overview-stats,
+  .glass-theme.concept-2 .relaydesk-admin .admin-overview-stats,
+  .glass-theme.concept-2 .admin-shortcuts,
+  .glass-theme.concept-2 .admin-overview-split {
+    grid-template-columns: 1fr;
+  }
+
+  .glass-theme.concept-2 .workspace-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .glass-theme.concept-2 .workspace-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .glass-theme.concept-2 .workspace-actions :is(.btn-outline, .btn-primary, a, button) {
+    width: 100%;
+    min-height: 42px;
+    justify-content: center;
+  }
+
+  .glass-theme.concept-2 .dash-shell .dash-side .workspace {
+    margin-inline: 0;
+    padding: 11px 10px;
+    font-size: 12px;
+  }
+
+  .glass-theme.concept-2 .admin-panel .workspace-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .glass-theme.concept-2 .admin-pager,
+  .glass-theme.concept-2 .admin-filters,
+  .glass-theme.concept-2 .admin-row-actions {
+    width: 100%;
+  }
+
+  .glass-theme.concept-2 .dashboard-dialog {
+    width: min(100%, calc(100dvw - 20px)) !important;
+    max-height: calc(100dvh - 20px) !important;
+    border-radius: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .glass-theme.concept-2 body.app :is(h1, .page-title) {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+
+  .glass-theme.concept-2 .dash-content {
+    padding: 12px 10px;
+  }
+
+  .glass-theme.concept-2 .dash-search.phone-search {
+    grid-template-columns: minmax(0, 4.4rem) minmax(0, 1fr);
+  }
+
+  .glass-theme.concept-2 .relaydesk-admin .admin-overview-stats,
+  .glass-theme.concept-2 .relaydesk-user .admin-overview-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .glass-theme.concept-2 .kpi,
+  .glass-theme.concept-2 .workspace-panel {
+    min-width: 0;
+  }
+
+  .glass-theme.concept-2 .admin-table-scroll,
+  .glass-theme.concept-2 .account-sheet {
+    max-width: 100%;
+  }
+
+  .glass-theme.concept-2 .admin-table {
+    min-width: 520px;
+  }
+
+  .glass-theme.concept-2 .avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 11px;
+  }
+
+  .glass-theme.concept-2 .feature-empty {
+    padding: 28px 14px;
+  }
+
+  .glass-theme.concept-2 .admin-shortcuts > a.workspace-panel {
+    padding: 16px;
+  }
+
+  .glass-theme.concept-2 .reference-inbox .inbox-heading {
+    align-items: flex-start;
+  }
+
+  .glass-theme.concept-2 .reference-inbox .inbox-heading .btn-primary {
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .glass-theme.concept-2 .sms-preview-notice {
+    right: 10px;
+    left: 10px;
+    bottom: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .glass-theme.concept-2 .reference-inbox.msg-layout {
+    min-height: calc(100dvh - 120px);
+  }
+
+  .glass-theme.concept-2 .reference-inbox .msg-list-col,
+  .glass-theme.concept-2 .reference-inbox .msg-chat-col {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .glass-theme.concept-2 .reference-inbox .chat-head {
+    padding: 12px;
+  }
+
+  .glass-theme.concept-2 .reference-inbox .chat-contact-details {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 641px) {
+  .glass-theme.concept-2 .relaydesk-admin .admin-overview-stats,
+  .glass-theme.concept-2 .relaydesk-user .admin-overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .glass-theme.concept-2 .dash-search.phone-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .glass-theme.concept-2 .dash-search.phone-search select {
+    width: 100%;
+  }
+}
+
+.glass-theme.concept-2 .dashboard-change-password-form {
+  display: grid;
+  gap: 14px;
+  max-width: 28rem;
+  margin-top: 8px;
+}
+
+.glass-theme.concept-2 .dashboard-change-password-form .field input {
+  width: 100%;
+}
+
+.glass-theme.concept-2 .dashboard-change-password .recovery-strength {
+  margin-top: 4px;
+}
+
+.glass-theme.concept-2 .dashboard-change-password .recovery-strength-meter span[data-met='true'] {
+  background: var(--active);
+}
+
+.glass-theme.concept-2 .dashboard-change-password .recovery-strength li[data-met='true'] {
+  color: var(--ink);
+}
+
+.glass-theme.concept-2 .reference-auth .recovery-strength-meter span[data-met='true'] {
+  background: var(--active);
+}
+
+.glass-theme.concept-2 .reference-auth .recovery-progress span[data-done='true'] {
+  background: var(--active);
+}

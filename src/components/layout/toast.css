@@ -1,4 +1,24 @@
-.app-toasts { position: fixed; z-index: 1200; right: 16px; bottom: 16px; display: grid; width: min(390px, calc(100% - 32px)); gap: 8px; pointer-events: none; }
+.app-toasts {
+  position: fixed;
+  z-index: 1200;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: 16px;
+  bottom: auto;
+  display: grid;
+  width: min(390px, calc(100% - 32px));
+  gap: 8px;
+  pointer-events: none;
+}
+
+body.app .app-toasts {
+  top: max(76px, calc(env(safe-area-inset-top, 0px) + 12px));
+}
+
+@media (max-width: 900px) {
+  body.app .app-toasts {
+    top: max(112px, calc(env(safe-area-inset-top, 0px) + 104px));
+  }
+}
 .app-toast { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 9px; padding: 11px 13px; border: 1px solid var(--glass-edge); border-radius: 12px; background: var(--bg); color: var(--ink); box-shadow: 0 8px 28px #0004; font-size: .875rem; overflow-wrap: anywhere; pointer-events: auto; }
 .app-toast > svg { margin-top: 2px; color: var(--accent-text); }
 .app-toast[data-toast-type='error'] > svg { color: #e47769; }

@@ -2,9 +2,8 @@ import axios from 'axios';
 import { apiPaths, apiUrl } from './config';
 
 const relayHttp = axios.create({
-  adapter: 'fetch',
-  withCredentials: 'omit',
-  fetchOptions: { referrerPolicy: 'no-referrer', redirect: 'error' },
+  adapter: 'xhr',
+  withCredentials: false,
   responseType: 'json',
   validateStatus: () => true,
 });
